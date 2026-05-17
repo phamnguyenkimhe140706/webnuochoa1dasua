@@ -30,6 +30,36 @@ window.logoutUser = function() {
 };
 
 document.addEventListener("DOMContentLoaded", function () {
+  // --- MOBILE VIDEO AUTOPLAY & RENDER FIX ---
+  const allVideos = document.querySelectorAll("video");
+  allVideos.forEach(video => {
+    video.setAttribute("playsinline", "true");
+    video.setAttribute("webkit-playsinline", "true");
+    video.muted = true;
+    video.autoplay = true;
+    video.loop = true;
+    
+    // Force play the video
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(error => {
+        console.log("Muted autoplay blocked, waiting for user interaction.", error);
+      });
+    }
+  });
+
+  const forcePlayVideos = () => {
+    allVideos.forEach(video => {
+      if (video.paused) {
+        video.play().catch(err => console.log("Force play failed:", err));
+      }
+    });
+    document.removeEventListener("touchstart", forcePlayVideos);
+    document.removeEventListener("click", forcePlayVideos);
+  };
+  document.addEventListener("touchstart", forcePlayVideos, { passive: true });
+  document.addEventListener("click", forcePlayVideos, { passive: true });
+
   // --- [A.0] INJECT ACCOUNT DROPDOWN CSS ---
   const userMenuStyle = document.createElement("style");
   userMenuStyle.innerText = `
