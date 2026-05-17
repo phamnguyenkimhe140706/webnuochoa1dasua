@@ -1,0 +1,160 @@
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfume| Đăng Nhập</title>
+     <link rel="stylesheet" href="../css/csschung.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet">
+</head>
+    <body class="page-child">
+     <div id="header-placeholder"></div>
+     <div class="reg-section">
+    <div class="reg-container">
+        <!-- FORM ĐĂNG NHẬP -->
+        <form id="loginForm" class="luxury-form">
+            <div class="reg-header">
+                <h2>DHV Perfume<span></span></h2>
+                <p>Đăng nhập</p>
+            </div>
+
+            <div class="input-group">
+                <input type="email" id="login-email" required autocomplete="off">
+                <label>EMAIL / TÊN ĐĂNG NHẬP</label>
+                <span class="line"></span>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="login-password" required autocomplete="current-password">
+                <label>MẬT KHẨU</label>
+                <i class="toggle-password" onclick="togglePass('login-password')">👁</i>
+                <span class="line"></span>
+            </div>
+
+            <div class="forgot-pass">
+                <a href="#">Quên mật khẩu?</a>
+            </div>
+            
+            <button type="submit" class="btn-luxury">ĐĂNG NHẬP</button>
+            
+            <p class="switch-page">Chưa có tài khoản? <a href="dangky.html">Đăng ký ngay</a></p>
+        </form>
+
+        <!-- BOX THÔNG BÁO LOGIN THÀNH CÔNG -->
+        <div id="login-success" class="success-box" style="display: none;">
+            <div class="check-icon-wrapper">
+                <svg class="check-svg" width="80" height="80" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M32 52 L45 65 L68 37" stroke="#d4af37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3 class="success-title">ĐĂNG NHẬP THÀNH CÔNG</h3>
+            <p class="welcome-text">Chào mừng quý khách trở lại</p>
+            <h2 id="user-display" class="user-name">HỆ</h2>
+            <button onclick="window.location.href='trangchu.html'" class="btn-outline">VÀO TRANG CHỦ</button>
+        </div>
+    </div>
+</div>
+<script>
+function togglePass(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const loginForm = document.getElementById('loginForm');
+    
+    // Trình hiển thị Toast cảnh báo Luxury
+    function showToast(message, isSuccess = true) {
+        const existing = document.getElementById('regToast');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.id = 'regToast';
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            border: 1px solid ${isSuccess ? '#d4af37' : '#ff4d4d'};
+            padding: 15px 25px;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 100000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        `;
+
+        const icon = isSuccess ? 
+            `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>` : 
+            `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4d4d" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+        toast.innerHTML = `${icon} <span style="line-height: 1.4;">${message}</span>`;
+        document.body.appendChild(toast);
+
+        // Slide & Fade in
+        setTimeout(() => {
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+        }, 50);
+
+        // Slide & Fade out
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            setTimeout(() => toast.remove(), 400);
+        }, 4000);
+    }
+    
+    loginForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const email = document.getElementById('login-email').value.trim();
+        const pass = document.getElementById('login-password').value;
+
+        // 1. Ràng buộc Email/Mật khẩu cơ bản
+        if (!email) {
+            showToast('Email đăng nhập không được để trống. Vui lòng nhập lại.', false);
+            return;
+        }
+
+        if (!pass) {
+            showToast('Vui lòng nhập mật khẩu.', false);
+            return;
+        }
+
+        // 3. Kiểm tra thông tin đăng nhập trong database localStorage
+        let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+        const user = registeredUsers.find(u => u.email.toLowerCase() === email.toLowerCase() && u.password === pass);
+
+        if (!user) {
+            showToast('Tài khoản không tồn tại hoặc mật khẩu chưa chính xác. Quý khách vui lòng kiểm tra lại!', false);
+            return;
+        }
+
+        // 4. Lưu phiên đăng nhập hiện tại vào localStorage
+        localStorage.setItem('currentUser', JSON.stringify({ name: user.fullName, email: user.email }));
+
+        // Chuyển sang hộp thông báo đăng nhập thành công
+        loginForm.style.display = "none";
+        const successBox = document.getElementById('login-success');
+        
+        document.getElementById('user-display').innerText = user.fullName.toUpperCase();
+        
+        successBox.style.display = "block";
+        showToast('Chào mừng quý khách quay trở lại!', true);
+    });
+});
+</script>
+<script src="../javascript/cart.js"></script>
+ <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+</body>
+</html>

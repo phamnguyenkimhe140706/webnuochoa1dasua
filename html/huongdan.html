@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bản Đồ Khứu Giác | DHV Perfume</title>
+    <link rel="stylesheet" href="../css/csschung.css">
+    <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/fontawesome-free-6.7.2-web/css/all.min.css">
+    
+    <style>
+        :root {
+            --gold: #d4af37;
+            --bg-dark: #070707;
+            --card-bg: rgba(20, 20, 20, 0.6);
+            --border-color: rgba(212, 175, 55, 0.15);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            padding-top: 180px; /* Đảm bảo không bị header đè */
+            overflow-x: hidden;
+        }
+
+        /* HERO BANNER SECTION */
+        .guide-hero {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            padding: 0 20px;
+        }
+
+        .guide-hero .sub-title {
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: var(--gold);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+
+        .guide-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 300;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .guide-hero h1 span {
+            font-style: italic;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+        }
+
+        .guide-hero .desc {
+            font-size: 14px;
+            color: #999;
+            line-height: 1.8;
+            font-weight: 300;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* INTERACTIVE VIBE FILTER */
+        .vibe-filter-container {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 0 20px;
+        }
+
+        .vibe-filter-title {
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .vibe-capsules {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .vibe-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #888;
+            padding: 10px 24px;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            border-radius: 30px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .vibe-btn:hover, .vibe-btn.active {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.03);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        /* SCENT GRID & CARDS */
+        .scent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto 100px;
+            padding: 0 25px;
+        }
+
+        .scent-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            padding: 50px 40px;
+            text-align: left;
+            position: relative;
+            transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+            backdrop-filter: blur(10px);
+            border-radius: 4px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 480px;
+            overflow: hidden;
+        }
+
+        /* Khung quét sáng Sweep vàng kim */
+        .scent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(212, 175, 55, 0.05), transparent);
+            transform: skewX(-25deg);
+            transition: 0.75s;
+        }
+
+        .scent-card:hover::before {
+            left: 150%;
+        }
+
+        .scent-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 0 0 25px rgba(212, 175, 55, 0.05);
+        }
+
+        .scent-card.dimmed {
+            opacity: 0.25;
+            transform: scale(0.98);
+        }
+
+        /* Số La Mã chỉ mục tôn giáo hoàng gia */
+        .card-index {
+            position: absolute;
+            right: 40px;
+            top: 35px;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            color: rgba(212, 175, 55, 0.15);
+            font-style: italic;
+            transition: 0.3s;
+        }
+
+        .scent-card:hover .card-index {
+            color: var(--gold);
+            opacity: 0.6;
+        }
+
+        .card-header {
+            margin-bottom: 25px;
+        }
+
+        .card-tagline {
+            color: var(--gold);
+            font-size: 9px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            display: block;
+            font-weight: 500;
+        }
+
+        .scent-card h3 {
+            color: #fff;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .scent-card p {
+            color: #aaa;
+            line-height: 1.8;
+            font-size: 14px;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        /* TAG INGREDIENTS */
+        .notes-title {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #555;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .notes-list {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .note-tag {
+            font-size: 11px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(255, 255, 255, 0.02);
+            padding: 6px 18px;
+            border-radius: 30px;
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: 300;
+        }
+
+        .note-tag:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(212, 175, 55, 0.05);
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.1);
+        }
+
+        /* NÚT KHÁM PHÁ */
+        .card-footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+            margin-top: auto;
+        }
+
+        .btn-explore-scent {
+            color: var(--gold) !important;
+            text-decoration: none;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-explore-scent svg {
+            transition: transform 0.3s ease;
+        }
+
+        .btn-explore-scent:hover {
+            letter-spacing: 4px;
+        }
+
+        .btn-explore-scent:hover svg {
+            transform: translateX(8px);
+        }
+
+        @media (max-width: 992px) {
+            body {
+                padding-top: 100px;
+            }
+            .scent-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .scent-card {
+                min-height: auto;
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body class="page-child">
+
+<div id="header-placeholder"></div>
+
+<div class="guide-hero">
+    <span class="sub-title">DHV PERFUME DISCOVERY</span>
+    <h1>BẢN ĐỒ <span>KHỨU GIÁC</span></h1>
+    <p class="desc">
+        Mỗi mùi hương là một mật mã tâm hồn. Hãy cùng DHV Perfume khai mở bản đồ khứu giác để tìm thấy nốt hương định mệnh phản chiếu hoàn hảo phong thái và cá tính độc bản của riêng quý khách.
+    </p>
+</div>
+
+<div class="vibe-filter-container">
+    <div class="vibe-filter-title">QUÝ KHÁCH ĐANG TÌM KIẾM CẢM XÚC NÀO?</div>
+    <div class="vibe-capsules">
+        <button class="vibe-btn active" data-filter="all">TẤT CẢ CẢM XÚC</button>
+        <button class="vibe-btn" data-filter="elegant">THANH LỊCH & KIÊU SA</button>
+        <button class="vibe-btn" data-filter="power">QUYỀN LỰC & BÍ ẨN</button>
+        <button class="vibe-btn" data-filter="fresh">PHÓNG KHOÁNG & TỰ DO</button>
+    </div>
+</div>
+
+<div class="scent-grid">
+    <!-- Card 1: Floral -->
+    <div class="scent-card" data-vibes="elegant">
+        <div class="card-index">I</div>
+        <div class="card-header">
+            <span class="card-tagline">BST FLORAL - NỐT HƯƠNG HOA</span>
+            <h3>Sự Thanh Khiết</h3>
+            <p>
+                Khơi gợi hình ảnh một nàng thơ kiều diễm khoác lên mình chiếc váy lụa satin trắng tinh khôi dạo bước giữa vườn Grasse buổi ban mai. Đơn giản, thuần khiết nhưng quyến rũ khôn nguôi.
+            </p>
+        </div>
+        <div>
+            <div class="notes-title">THÀNH PHẦN TINH DẦU CHỦ ĐẠO</div>
+            <div class="notes-list">
+                <a href="sanpham.html?tag=Jasmine" class="note-tag">Jasmine (Nhài Sambac)</a>
+                <a href="sanpham.html?tag=Rose" class="note-tag">Rose (Hồng Grasse)</a>
+                <a href="sanpham.html?tag=Iris" class="note-tag">Iris (Diên Vĩ Florence)</a>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="sanpham.html?cat=Floral" class="btn-explore-scent">
+                KHÁM PHÁ CÁC SẢN PHẨM 
+                <svg width="24" height="12" viewBox="0 0 40 12" fill="none" stroke="#d4af37" stroke-width="1.5">
+                    <path d="M0 6H36M36 6L30 1M36 6L30 11" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 2: Woody & Oriental -->
+    <div class="scent-card" data-vibes="power">
+        <div class="card-index">II</div>
+        <div class="card-header">
+            <span class="card-tagline">BST WOOD & ORIENTAL - NỐT HƯƠNG GỖ & PHƯƠNG ĐÔNG</span>
+            <h3>Sự Quyền Lực</h3>
+            <p>
+                Hiện thân của phong thái vương giả, bí ẩn và đầy tính chiêm nghiệm. Mùi khói trầm, nhựa cây và hổ phách tạo nên một lớp hào quang quyền quý vững chãi không thể phai mờ.
+            </p>
+        </div>
+        <div>
+            <div class="notes-title">THÀNH PHẦN TINH DẦU CHỦ ĐẠO</div>
+            <div class="notes-list">
+                <a href="sanpham.html?tag=Oud" class="note-tag">Oud (Trầm Hương)</a>
+                <a href="sanpham.html?tag=Amber" class="note-tag">Amber (Hổ Phách Vàng)</a>
+                <a href="sanpham.html?tag=Tobacco" class="note-tag">Tobacco (Lá Thuốc Lá)</a>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="sanpham.html?cat=Woody" class="btn-explore-scent">
+                KHÁM PHÁ CÁC SẢN PHẨM 
+                <svg width="24" height="12" viewBox="0 0 40 12" fill="none" stroke="#d4af37" stroke-width="1.5">
+                    <path d="M0 6H36M36 6L30 1M36 6L30 11" />
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Card 3: Fresh -->
+    <div class="scent-card" data-vibes="fresh">
+        <div class="card-index">III</div>
+        <div class="card-header">
+            <span class="card-tagline">BST FRESH - NỐT HƯƠNG TƯƠI MÁT BÁM TỎA</span>
+            <h3>Sự Phóng Khoáng</h3>
+            <p>
+                Mở bung cánh cửa cảm xúc ra đại dương xanh ngắt bao la Địa Trung Hải, nơi gió biển mặn mòi quyện lẫn hương vỏ cam bưởi chùm căng mọng sảng khoái và cỏ cây đẫm sương tinh khôi.
+            </p>
+        </div>
+        <div>
+            <div class="notes-title">THÀNH PHẦN TINH DẦU CHỦ ĐẠO</div>
+            <div class="notes-list">
+                <a href="sanpham.html?tag=Seasalt" class="note-tag">Sea Salt (Muối Biển)</a>
+                <a href="sanpham.html?tag=Citrus" class="note-tag">Citrus (Cam Quýt Ý)</a>
+                <a href="sanpham.html?tag=Dew" class="note-tag">Dew (Cỏ Đẫm Sương)</a>
+            </div>
+        </div>
+        <div class="card-footer">
+            <a href="sanpham.html?cat=Fresh" class="btn-explore-scent">
+                KHÁM PHÁ CÁC SẢN PHẨM 
+                <svg width="24" height="12" viewBox="0 0 40 12" fill="none" stroke="#d4af37" stroke-width="1.5">
+                    <path d="M0 6H36M36 6L30 1M36 6L30 11" />
+                </svg>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // --- INTERACTIVE VIBE FILTER LOGIC ---
+        const filterBtns = document.querySelectorAll('.vibe-btn');
+        const cards = document.querySelectorAll('.scent-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Đổi trạng thái active nút bấm
+                filterBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                const filterVal = this.getAttribute('data-filter');
+
+                cards.forEach(card => {
+                    const cardVibe = card.getAttribute('data-vibes');
+
+                    if (filterVal === 'all') {
+                        card.classList.remove('dimmed');
+                        card.style.transform = "translateY(0) scale(1)";
+                        card.style.pointerEvents = "auto";
+                    } else if (cardVibe === filterVal) {
+                        card.classList.remove('dimmed');
+                        card.style.transform = "translateY(-10px) scale(1.02)";
+                        card.style.pointerEvents = "auto";
+                    } else {
+                        card.classList.add('dimmed');
+                        card.style.transform = "translateY(0) scale(0.97)";
+                        card.style.pointerEvents = "none";
+                    }
+                });
+            });
+        });
+
+        // --- ENTRANCE ANIMATION ON SCROLL ---
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = "1";
+                        entry.target.style.transform = "translateY(0)";
+                    }, index * 180);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        cards.forEach(card => {
+            card.style.opacity = "0";
+            card.style.transform = "translateY(60px)";
+            card.style.transition = "all 0.8s cubic-bezier(0.25, 1, 0.5, 1)";
+            observer.observe(card);
+        });
+    });
+</script>
+<script src="../javascript/cart.js"></script>
+<script src="../javascript/header.js"></script>
+<script src="../javascript/footer.js"></script>
+</body>
+</html>

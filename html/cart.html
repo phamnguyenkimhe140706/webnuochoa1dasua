@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfume| Giỏ Hàng</title>
+     <link rel="stylesheet" href="../css/csschung.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet">
+</head>
+    <body class="page-child">
+     <div id="header-placeholder"></div>
+    <section class="cart-lux-section">
+    <div class="container">
+        <!-- Tiêu đề trang -->
+        <div class="cart-header-title">
+            <h2>GIỎ HÀNG DHV PERFUME</h2>
+            <p>Nơi lưu giữ những lựa chọn tinh tế nhất</p>
+        </div>
+        
+        <div class="cart-main-layout">
+            <!-- CỘT TRÁI: DANH SÁCH SẢN PHẨM -->
+            <div class="cart-left-col">
+                <!-- Nhãn tiêu đề cột (Ẩn trên mobile bằng CSS) -->
+                <div class="cart-column-labels">
+                    <span class="lbl-product">SẢN PHẨM</span>
+                    <span class="lbl-qty">SỐ LƯỢNG</span>
+                    <span class="lbl-price">TẠM TÍNH</span>
+                </div>
+
+                <!-- Vùng JS sẽ đổ dữ liệu vào đây -->
+                <div id="cart-display">
+                   
+                </div>
+            </div>
+
+            <!-- CỘT PHẢI: BẢNG THANH TOÁN (STICKY) -->
+            <aside class="cart-right-col">
+                <div class="checkout-inner-box">
+                    <h3>TỔNG ĐƠN HÀNG</h3>
+                    
+                    <div class="summary-line">
+                        <span>Tạm tính</span>
+                        <span id="cart-subtotal">0 ₫</span>
+                    </div>
+                    
+                    <div class="summary-line">
+                        <span>Giao hàng</span>
+                        <span class="free-badge">MIỄN PHÍ</span>
+                    </div>
+
+                    <div class="summary-total-line">
+                        <span>TỔNG CỘNG</span>
+                        <span id="cart-total" class="gold-text">0 ₫</span>
+                    </div>
+
+                    <button class="btn-checkout-lux" onclick="goToCheckout()">TIẾN HÀNH THANH TOÁN </button>
+
+                    <a href="sanpham.html" class="back-to-shop">
+                        ← Tiếp tục khám phá bộ sưu tập
+                    </a>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>
+<script src="../javascript/cart.js"></script>
+<script src="../javascript/header.js"></script>
+<script src="../javascript/footer.js"></script>
+<script>
+        // Hàm này cực kỳ quan trọng để nút thanh toán hoạt động
+        function goToCheckout() {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            if (cart.length === 0) {
+                alert("Giỏ hàng đang trống, chọn món gì đó đã nha!");
+                window.location.href = "sanpham.html"; 
+            } else {
+                window.location.href = "thanhtoan.html"; // Chuyển sang trang thanh toán của m
+            }
+        }
+        // Gọi hàm render từ file cart.js khi trang load xong
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof renderCart === 'function') {
+                renderCart();
+            }
+        });
+</script>
+
+    </body>
+    </html>

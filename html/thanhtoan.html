@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfume| Giỏ Hàng</title>
+     <link rel="stylesheet" href="../css/csschung.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet">
+</head>
+    <body class="page-child">
+     <div id="header-placeholder"></div>
+     <section class="checkout-lux">
+    <div class="container">
+        <div class="checkout-header">
+            <h2 class="gold-title">THANH TOÁN AN TOÀN</h2>
+            <p class="subtitle">Hoàn tất đơn hàng để sở hữu nốt hương độc bản</p>
+        </div>
+
+       <form class="checkout-wrapper" id="checkout-form">
+    <!-- CỘT TRÁI: NHẬP LIỆU (Chiếm khoảng 60-65%) -->
+    <div class="checkout-info">
+        <div class="info-box">
+            <h3>1. THÔNG TIN GIAO HÀNG</h3>
+            <div class="input-row">
+                <input type="text" id="checkout-name" placeholder="Họ và tên" required autocomplete="off">
+            </div>
+            <div class="input-row">
+                <input type="tel" id="checkout-phone" placeholder="Số điện thoại" required autocomplete="off">
+            </div>
+            <div class="input-row">
+                <input type="text" id="checkout-address" placeholder="Địa chỉ nhận hàng" required autocomplete="off">
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>2. PHƯƠNG THỨC THANH TOÁN</h3>
+            <div class="payment-methods">
+                <label class="pay-item">
+                    <input type="radio" name="pay" value="cod" checked onchange="toggleQR(false)">
+                    <span class="mark"></span>
+                    Thanh toán khi nhận hàng (COD)
+                </label>
+                
+                <label class="pay-item">
+                    <input type="radio" name="pay" value="qr" onchange="toggleQR(true)">
+                    <span class="mark"></span>
+                    Chuyển khoản Ngân hàng (QR Code)
+                </label>
+            </div>
+
+            <!-- Vùng mã QR -->
+            <div id="qr-container" class="qr-box" style="display: none;">
+                <div class="qr-info">
+                    <p>Vui lòng quét mã để thanh toán</p>
+                    <img src="../images/QR.jpg" alt="QR Thanh toán" style="width: 200px; border: 5px solid #fff;">
+                    <div class="bank-details">
+                        <p>Ngân hàng: <strong>Vietcombank</strong></p>
+                        <p>Số TK: <strong>1051601785</strong></p>
+                        <p>Chủ TK: <strong>PHAM NGUYEN KIM HE</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <!-- Hết checkout-info -->
+
+    <!-- CỘT PHẢI: TỔNG KẾT (Nằm ngoài div checkout-info để sang cột mới) -->
+    <aside class="checkout-summary">
+        <div class="summary-box">
+            <h3>ĐƠN HÀNG CỦA BẠN</h3>
+            <div id="checkout-items" class="items-list">
+                <!-- Sản phẩm đổ từ JS -->
+            </div>
+            
+            <div class="divider"></div>
+            
+            <div class="price-row">
+                <span>Tạm tính</span>
+                <span id="subtotal">0 ₫</span>
+            </div>
+            <div class="price-row">
+                <span>Vận chuyển</span>
+                <span class="free">MIỄN PHÍ</span>
+            </div>
+            <div class="price-row total">
+                <span>TỔNG CỘNG</span>
+                <span id="final-total" class="gold-text">0 ₫</span>
+            </div>
+
+            <button type="submit" class="btn-order">XÁC NHẬN ĐẶT HÀNG</button>
+            <a href="cart.html" class="back-cart">← Quay lại giỏ hàng</a>
+        </div>
+    </aside>
+</form>
+    </div>
+</section>
+<script src="../javascript/cart.js"></script>
+<script src="../javascript/thanhtoan.js"></script>
+<script src="../javascript/header.js"></script>
+<script src="../javascript/footer.js"></script>
+    </body>
+    </html>

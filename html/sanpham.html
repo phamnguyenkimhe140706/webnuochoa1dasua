@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfume| Sản Phẩm</title>
+    <link rel="stylesheet" href="../css/csschung.css">
+    <link rel="stylesheet" href="../css/sanpham.css">
+    <!-- Nhúng Font Google hỗ trợ tiếng Việt tốt nhất cho phong cách Luxury -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;300;400;500&display=swap"
+        rel="stylesheet">
+    <div id="header-placeholder"></div>
+
+
+    <main class="main-content-page">
+        <!-- HERO SECTION -->
+        <section class="hero-product-section">
+            <div class="container hero-wrapper">
+                <div class="hero-content">
+                    <span class="sub-title">DHV PERFUME</span>
+                    <h1 class="main-title">BỘ SƯU TẬP <br><span class="gold-text">MỚI NHẤT</span></h1>
+                    <p class="hero-desc">Khám phá bản giao hưởng hương thơm mới nhất từ DHV. Nơi những nguyên liệu quý
+                        hiếm hội tụ để tạo nên đẳng cấp khác biệt.</p>
+                    <a href="#shop-start" class="btn-discover">KHÁM PHÁ NGAY</a>
+                </div>
+
+                <div class="hero-video-box">
+                    <div class="video-art-frame">
+                        <div class="video-glow"></div>
+                        <div class="video-shape">
+                            <video autoplay muted loop playsinline class="vertical-video">
+                                <source src="../videos/SANPHAM.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <!-- Nhãn bám theo frame nhưng không bị che -->
+                        <div class="floating-badge">COLLECTION 2026</div>
+                        <div class="corner-accent top-right"></div>
+                        <div class="corner-accent bottom-left"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SHOP CONTAINER -->
+        <div class="shop-container" id="shop-start">
+            <aside class="sidebar-sticky">
+                <!-- Nhóm Lọc Mùi Hương -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Mùi Hương</h3>
+                    <ul class="filter-options">
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="scent-f" value="floral">
+                                <span class="checkmark"></span> Floral
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="scent-f" value="woody">
+                                <span class="checkmark"></span> Woody
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="scent-f" value="fresh">
+                                <span class="checkmark"></span> Fresh
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="scent-f" value="oriental">
+                                <span class="checkmark"></span> Oriental
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Nhóm Lọc Khoảng Giá -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Khoảng Giá</h3>
+                    <div class="price-slider-wrapper">
+                        <input type="range" min="1000000" max="10000000" step="500000" value="10000000"
+                            class="price-slider" id="priceRange">
+                        <div class="price-val">Dưới: <span id="priceDisplay">10.000.000</span> VNĐ</div>
+                    </div>
+                </div>
+
+                <!-- Nhóm Lọc Giới Tính -->
+                <div class="filter-group">
+                    <h3 class="filter-title">Giới Tính</h3>
+                    <ul class="filter-options">
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="gender-f" value="nam">
+                                <span class="checkmark"></span> Nam
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="gender-f" value="nữ">
+                                <span class="checkmark"></span> Nữ
+                            </label>
+                        </li>
+                        <li class="option-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" class="gender-f" value="unisex">
+                                <span class="checkmark"></span> Unisex
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+            <main class="product-grid" id="productGrid">
+                <!-- Sản phẩm sẽ render ở đây -->
+            </main>
+        </div>
+    </main>
+
+    <script>
+        // Dữ liệu mặc định 17 sản phẩm chuẩn Luxury
+        const defaultPerfumes = [
+            { id: 1, name: "Midnight Jasmine", price: 3850000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/sp2.jpg", time: "8 - 10 giờ" },
+            { id: 2, name: "Oud Immortel", price: 5200000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/sp1.jpg", time: "10 - 12 giờ" },
+            { id: 3, name: "Azure Coast", price: 3200000, cat: "Fresh", scent: "fresh", gender: "unisex", img: "../images/sp3.jpg", time: "6 - 8 giờ" },
+            { id: 4, name: "Rose Splendide", price: 4100000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/sp7.jpg", time: "7 - 9 giờ" },
+            { id: 5, name: "Velvet Tobacco", price: 4850000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/sp4.jpg", time: "9 - 11 giờ" },
+            { id: 6, name: "Golden Amber", price: 6500000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/sp5.jpg", time: "10 - 14 giờ" },
+            { id: 7, name: "Citrus Bloom", price: 2900000, cat: "Fresh", scent: "fresh", gender: "nữ", img: "../images/sp6.jpg", time: "5 - 7 giờ" },
+            { id: 8, name: "Noir Santal", price: 4400000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/sp12.jpg", time: "8 - 10 giờ" },
+            { id: 9, name: "White Musk", price: 3100000, cat: "Classic", scent: "floral", gender: "unisex", img: "../images/sp8.jpg", time: "6 - 8 giờ" },
+            { id: 10, name: "Iris Noble", price: 7200000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/sp9.jpg", time: "8 - 11 giờ" },
+            { id: 11, name: "Spiced Saffron", price: 5800000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/sp10.webp", time: "9 - 12 giờ" },
+            { id: 12, name: "Morning Dew", price: 2750000, cat: "Fresh", scent: "fresh", gender: "nữ", img: "../images/sp11.jpg", time: "4 - 6 giờ" },
+            { id: 13, name: " L'orchidée Noire", price: 4500000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/tc6.jpg", time: "10 - 12 giờ" },
+            { id: 14, name: "Royal Oud Extreme", price: 5200000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/tc10.jpg", time: "12+ giờ" },
+            { id: 15, name: " Velvet Rose", price: 4100000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/tc11.jpg", time: "8 - 10 giờ" },
+            { id: 16, name: "Amber Gold", price: 4900000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/tc12.jpg", time: "9 - 11 giờ" },
+            { id: 17, name: "Fresh Ocean Breeze", price: 3200000, cat: "Fresh", scent: "fresh", gender: "unisex", img: "../images/tc13.jpg", time: "6 - 8 giờ" },
+            { id: 18, name: "Imperial Patchouli", price: 4600000, cat: "Woody", scent: "woody", gender: "unisex", img: "../images/sp18.jpg", time: "8 - 12 giờ" }
+        ];
+
+        let perfumes = JSON.parse(localStorage.getItem('products'));
+        if (!perfumes || perfumes.length === 0) {
+            perfumes = defaultPerfumes;
+            localStorage.setItem('products', JSON.stringify(defaultPerfumes));
+        } else {
+            let needsUpdate = false;
+            defaultPerfumes.forEach(defaultItem => {
+                if (!perfumes.some(p => p.id === defaultItem.id)) {
+                    perfumes.push(defaultItem);
+                    needsUpdate = true;
+                }
+            });
+            perfumes = perfumes.map(item => {
+                const defaultItem = defaultPerfumes.find(d => d.id === item.id);
+                if (defaultItem) {
+                    if (item.img !== defaultItem.img) {
+                        item.img = defaultItem.img;
+                        needsUpdate = true;
+                    }
+                    if (item.price !== defaultItem.price) {
+                        item.price = defaultItem.price;
+                        needsUpdate = true;
+                    }
+                    if (item.name !== defaultItem.name) {
+                        item.name = defaultItem.name;
+                        needsUpdate = true;
+                    }
+                    if (item.cat !== defaultItem.cat) {
+                        item.cat = defaultItem.cat;
+                        needsUpdate = true;
+                    }
+                    if (item.scent !== defaultItem.scent) {
+                        item.scent = defaultItem.scent;
+                        needsUpdate = true;
+                    }
+                    if (item.gender !== defaultItem.gender) {
+                        item.gender = defaultItem.gender;
+                        needsUpdate = true;
+                    }
+                    if (item.time !== defaultItem.time) {
+                        item.time = defaultItem.time;
+                        needsUpdate = true;
+                    }
+                }
+                return item;
+            });
+            if (needsUpdate) {
+                localStorage.setItem('products', JSON.stringify(perfumes));
+            }
+        }
+
+        const grid = document.getElementById('productGrid');
+        const priceRange = document.getElementById('priceRange');
+        const priceDisplay = document.getElementById('priceDisplay');
+        const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+
+        function draw(list) {
+            if (list.length === 0) {
+                grid.innerHTML = '<p style="grid-column: 1/-1; text-align:center; padding:100px; color: #555; font-family: var(--font-serif);">Chúng tôi không tìm thấy sản phẩm nào phù hợp với yêu cầu của quý khách.</p>';
+                return;
+            }
+            grid.innerHTML = list.map((p, index) => `
+        <div class="p-card" style="animation: fadeInUp 0.6s ease forwards ${index * 0.1}s; opacity: 0;">
+            <div class="p-img-container">
+                <img src="${p.img}" alt="${p.name}">
+                <div class="p-overlay">
+                    <a href="chitiet.html?id=${p.id}" style="text-decoration: none;">
+                        <button class="btn-lux btn-view">Chi tiết</button>
+                    </a>
+                    
+                <button class="btn-lux btn-add" 
+        data-name="${p.name}" 
+        data-price="${p.price}" 
+        data-img="${p.img}">
+    Mua ngay
+</button>
+                </div>
+            </div>
+            <div class="p-info">
+                <span class="p-category">${p.cat}</span>
+                <h3 class="p-name">${p.name}</h3>
+                <p class="p-price-label">${p.price.toLocaleString('vi-VN')} VNĐ</p>
+            </div>
+        </div>
+    `).join('');
+        }
+
+        // CSS Animation cho danh sách sản phẩm
+        const styleSheet = document.createElement("style");
+        styleSheet.innerText = `
+            @keyframes fadeInUp {
+                from { opacity: 0; transform: translateY(30px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(styleSheet);
+
+
+
+        function filter() {
+            // Lấy giá trị từ thanh kéo
+            const max = parseInt(priceRange.value);
+
+            // Cập nhật số hiển thị
+            if (priceDisplay) {
+                priceDisplay.innerText = max.toLocaleString('vi-VN');
+            }
+
+            // Lấy các tiêu chí lọc (Scent và Gender)
+            const selectedScents = Array.from(document.querySelectorAll('.scent-f:checked')).map(i => i.value.toLowerCase().trim());
+            const selectedGenders = Array.from(document.querySelectorAll('.gender-f:checked')).map(i => i.value.toLowerCase().trim());
+
+            // Tiến hành lọc mảng dữ liệu
+            const filtered = perfumes.filter(p => {
+                // So sánh giá
+                const mPrice = p.price <= max;
+
+                // So sánh mùi hương và giới tính (dùng trim để tránh lỗi khoảng trắng)
+                const pScent = p.scent ? p.scent.toLowerCase().trim() : "";
+                const pGender = p.gender ? p.gender.toLowerCase().trim() : "";
+
+                const mScent = selectedScents.length === 0 || selectedScents.includes(pScent);
+                const mGender = selectedGenders.length === 0 || selectedGenders.includes(pGender);
+
+                return mPrice && mScent && mGender;
+            });
+
+            // Vẽ lại danh sách sản phẩm
+            draw(filtered);
+        }
+
+        // 2. Gán sự kiện (Quan trọng: Đặt ngoài hàm filter)
+        if (priceRange) {
+            priceRange.addEventListener('input', filter);
+        }
+
+        document.querySelectorAll('input[type="checkbox"]').forEach(c => {
+            c.addEventListener('change', filter);
+        });
+
+        // Khởi tạo trang
+        draw(perfumes);
+
+        /* ===== SEARCH FROM HEADER ===== */
+        const urlParams = new URLSearchParams(window.location.search);
+        const keyword = urlParams.get("search");
+
+        if (keyword) {
+            const filtered = perfumes.filter(p =>
+                p.name.toLowerCase().includes(keyword.toLowerCase()) ||
+                p.cat.toLowerCase().includes(keyword.toLowerCase()) ||
+                p.desc.toLowerCase().includes(keyword.toLowerCase())
+            );
+
+            draw(filtered);
+
+            // auto scroll xuống shop
+            const shop = document.getElementById("shop-start");
+            if (shop) {
+                shop.scrollIntoView({ behavior: "smooth" });
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            // 1. Lấy tag từ URL (ví dụ: ?tag=Jasmine)
+            const urlParams = new URLSearchParams(window.location.search);
+            const filterTag = urlParams.get('tag');
+
+            if (filterTag) {
+                filterProductsByTag(filterTag);
+            }
+        });
+
+        function filterProductsByTag(tag) {
+            // Giả sử m có mảng products đã định nghĩa sẵn
+            const filtered = products.filter(p =>
+                // Kiểm tra xem tên hoặc mô tả sản phẩm có chứa cái tag đó không
+                p.name.toLowerCase().includes(tag.toLowerCase()) ||
+                (p.cat && p.cat.toLowerCase() === tag.toLowerCase())
+            );
+
+            // Sau đó m gọi hàm render lại danh sách sản phẩm với mảng 'filtered' này
+            renderProducts(filtered);
+
+            // Cập nhật tiêu đề trang cho khách biết đang lọc cái gì
+            const titleEl = document.querySelector('.category-title');
+            if (titleEl) titleEl.innerText = "Kết quả cho hương: " + tag;
+        }
+        function renderProducts(list) {
+            // 1. Tìm cái "giỏ" để chứa danh sách sản phẩm trên HTML
+            const container = document.getElementById('searchResultsList') || document.getElementById('product-list');
+
+            if (!container) return; // Nếu không tìm thấy chỗ chứa thì thoát
+
+            // 2. Xóa nội dung cũ trước khi hiện nội dung mới (quan trọng khi lọc)
+            container.innerHTML = "";
+
+            // 3. Duyệt qua mảng và tạo HTML cho từng sản phẩm
+            container.innerHTML = list.map(item => `
+        <div class="product-card">
+            <div class="img-box">
+                <img src="${item.img}" alt="${item.name}">
+            </div>
+            <div class="product-info">
+                <span class="cat">${item.cat.toUpperCase()}</span>
+                <h3 class="name">${item.name}</h3>
+                <p class="price">${item.price.toLocaleString('vi-VN')} VNĐ</p>
+                <a href="chitiet.html?id=${item.id}" class="btn-detail">CHI TIẾT</a>
+            </div>
+        </div>
+    `).join('');
+        }
+    </script>
+    <script src="../javascript/cart.js"></script>
+    <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+    </main>
+    </body>
+
+</html>

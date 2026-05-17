@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfum|Trang Chủ</title>
+    <link rel="stylesheet" href="../css/csschung.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap"
+        rel="stylesheet">
+
+
+</head>
+
+<body class="page-child">
+    <div id="header-placeholder"></div>
+
+    <!-- SECTION HERO VIDEO - MINIMALIST LUXURY -->
+    <section class="hero-video-wrapper">
+        <!-- 1. VIDEO NỀN -->
+        <video autoplay muted loop playsinline id="myVideo">
+            <source src="../videos/VIDEOGIOITHIEU.mp4" type="video/mp4">
+        </video>
+
+        <!-- 2. LỚP PHỦ OVERLAY (Làm tối nhẹ để nổi chữ) -->
+        <div class="hero-overlay"></div>
+
+        <!-- 3. NỘI DUNG CHỮ -->
+        <div class="hero-content">
+            <p class="hero-subtitle">APRIL 2026 | PERFUME ATELIER</p>
+
+            <!-- NÚT KHÁM PHÁ NHỎ GỌN -->
+            <a href="sanpham.html" class="hero-cta-btn">
+                <span class="btn-text">KHÁM PHÁ</span>
+                <div class="btn-line"></div>
+            </a>
+        </div>
+
+        <!-- 4. NÚT ĐIỀU KHIỂN GÓC DƯỚI -->
+        <div class="video-controls">
+            <button onclick="togglePlay()" id="playBtn" class="ctrl-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2">
+                    <rect x="6" y="4" width="4" height="16"></rect>
+                    <rect x="14" y="4" width="4" height="16"></rect>
+                </svg>
+            </button>
+
+            <button onclick="toggleMute()" id="muteBtn" class="ctrl-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                </svg>
+            </button>
+        </div>
+
+        <style>
+            .hero-video-wrapper {
+                position: relative;
+                width: 100%;
+                height: 100vh;
+                overflow: hidden;
+                background: #000;
+                display: flex;
+                align-items: center;
+            }
+
+            #myVideo {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                min-width: 100%;
+                min-height: 100%;
+                width: auto;
+                height: auto;
+                transform: translate(-50%, -50%);
+                object-fit: cover;
+                z-index: 1;
+            }
+
+            .hero-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.4);
+                z-index: 2;
+            }
+
+            .hero-content {
+                position: relative;
+                z-index: 3;
+                padding-left: 8%;
+                color: #fff;
+            }
+
+            .hero-subtitle {
+                color: #d4af37;
+                letter-spacing: 5px;
+                font-size: 13px;
+                margin-bottom: 20px;
+                text-transform: uppercase;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            /* STYLE NÚT BẤM MỚI - NHỎ VÀ SANG */
+            .hero-cta-btn {
+                text-decoration: none;
+                display: inline-flex;
+                flex-direction: column;
+                gap: 12px;
+                transition: 0.4s;
+            }
+
+            .btn-text {
+                font-family: 'Playfair Display', serif;
+                color: #fff;
+                font-size: clamp(16px, 2vw, 20px);
+                /* Nhỏ lại không chiếm chỗ */
+                letter-spacing: 8px;
+                transition: 0.4s ease;
+            }
+
+            .btn-line {
+                width: 50px;
+                height: 1px;
+                background: #d4af37;
+                transition: 0.4s ease;
+            }
+
+            /* Hiệu ứng rê chuột */
+            .hero-cta-btn:hover .btn-text {
+                letter-spacing: 12px;
+                color: #d4af37;
+            }
+
+            .hero-cta-btn:hover .btn-line {
+                width: 100%;
+                background: #fff;
+            }
+
+            .video-controls {
+                position: absolute;
+                bottom: 40px;
+                right: 40px;
+                z-index: 4;
+                display: flex;
+                gap: 15px;
+            }
+
+            .ctrl-btn {
+                background: rgba(255, 255, 255, 0.1);
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                width: 45px;
+                height: 45px;
+                border-radius: 50%;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                transition: 0.3s;
+                backdrop-filter: blur(5px);
+            }
+
+            .ctrl-btn:hover {
+                border-color: #d4af37;
+                background: rgba(212, 175, 55, 0.2);
+            }
+        </style>
+
+        <script>
+            function toggleMute() {
+                const v = document.getElementById("myVideo");
+                const muteBtn = document.getElementById("muteBtn");
+                v.muted = !v.muted;
+                muteBtn.innerHTML = v.muted ?
+                    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>` :
+                    `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2"><path d="M11 5L6 9H2v6h4l5 4V5z"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>`;
+            }
+
+            function togglePlay() {
+                const v = document.getElementById("myVideo");
+                const playBtn = document.getElementById("playBtn");
+                if (v.paused) {
+                    v.play();
+                    playBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>`;
+                } else {
+                    v.pause();
+                    playBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.2"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`;
+                }
+            }
+        </script>
+    </section>
+    <!--Chữ chạy-->
+    <section>
+        <div class="luxury-marquee">
+            <div class="marquee-content">
+                <!-- Nhóm chữ 1 -->
+                <span>THANH TOÁN TIỆN LỢI</span>
+                <span class="dot">•</span>
+                <span>GIAO HÀNG NHANH</span>
+                <span class="dot">•</span>
+                <span>ĐẢM BẢO CHẤT LƯỢNG</span>
+                <span class="dot">•</span>
+                <span>HỖ TRỢ NHANH CHÓNG</span>
+                <span class="dot">•</span>
+
+                <!-- Nhóm chữ 2 (Để tạo vòng lặp không bị đứt quãng) -->
+                <span>THANH TOÁN TIỆN LỢI</span>
+                <span class="dot">•</span>
+                <span>GIAO HÀNG NHANH</span>
+                <span class="dot">•</span>
+                <span>ĐẢM BẢO CHẤT LƯỢNG</span>
+                <span class="dot">•</span>
+                <span>HỖ TRỢ NHANH CHÓNG</span>
+                <span class="dot">•</span>
+            </div>
+        </div>
+        <style>
+            .luxury-marquee {
+                background-color: #000;
+                /* Nền đen tuyền */
+                border-top: 1px solid #1a1a1a;
+                border-bottom: 1px solid #1a1a1a;
+                padding: 20px 0;
+                overflow: hidden;
+                /* Giấu phần chữ thừa ra ngoài màn hình */
+                display: flex;
+                white-space: nowrap;
+            }
+
+            .marquee-content {
+                display: flex;
+                align-items: center;
+                animation: scroll-left 25s linear infinite;
+                /* Chạy liên tục trong 25 giây */
+            }
+
+            .marquee-content span {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 14px;
+                font-weight: 500;
+                color: #ffffff;
+                letter-spacing: 3px;
+                padding: 0 40px;
+                text-transform: uppercase;
+            }
+
+            .marquee-content .dot {
+                color: #d4af37;
+                /* Dấu chấm màu vàng Gold làm điểm nhấn */
+                font-size: 20px;
+                padding: 0;
+            }
+
+            /* Hiệu ứng di chuyển */
+            @keyframes scroll-left {
+                0% {
+                    transform: translateX(0);
+                }
+
+                100% {
+                    transform: translateX(-50%);
+                    /* Chạy hết một nửa nội dung để lặp lại */
+                }
+            }
+
+            /* Tốc độ nhanh hơn một chút khi rà chuột vào (tùy chọn) */
+            .luxury-marquee:hover .marquee-content {
+                animation-play-state: paused;
+                /* Dừng lại khi khách rà chuột vào để dễ đọc */
+            }
+
+            /* Responsive cho điện thoại */
+            @media (max-width: 768px) {
+                .marquee-content span {
+                    font-size: 11px;
+                    letter-spacing: 2px;
+                    padding: 0 20px;
+                }
+
+                .luxury-marquee {
+                    padding: 15px 0;
+                }
+            }
+        </style>
+    </section>
+    <!-- SECTION: BỘ SƯU TẬP PHÂN LOẠI -->
+    <section class="collection-category-section">
+        <div class="collection-header">
+            <h2 class="collection-main-title">Bộ sưu tập nước hoa</h2>
+        </div>
+
+        <div class="category-grid">
+            <!-- Nhóm Nữ -->
+            <div class="category-card side">
+                <div class="card-image-wrapper">
+                    <img src="../images/nuochoanu.jpg" alt="Nước hoa Nữ">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3 class="category-name">Nữ</h3>
+                        <a href="sanpham.html" class="category-link-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhóm Unisex (Card chính giữa to hơn) -->
+            <div class="category-card center">
+                <div class="card-image-wrapper">
+                    <img src="../images/nuochoaunisex.jpg" alt="Nước hoa Unisex">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3 class="category-name">Unisex</h3>
+                        <a href="sanpham.html" class="category-link-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nhóm Nam -->
+            <div class="category-card side">
+                <div class="card-image-wrapper">
+                    <img src="../images/nuochoanam.jpg" alt="Nước hoa Nam">
+                    <div class="card-overlay"></div>
+                    <div class="card-content">
+                        <h3 class="category-name">Nam</h3>
+                        <a href="sanpham.html" class="category-link-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .collection-category-section {
+                background-color: #000;
+                /* Đồng bộ với nền đen của má */
+                padding: 100px 5%;
+                text-align: center;
+            }
+
+            .collection-main-title {
+                font-family: 'Playfair Display', serif;
+                color: #fff;
+                font-size: 32px;
+                margin-bottom: 60px;
+                font-weight: 400;
+                letter-spacing: 2px;
+            }
+
+            .category-grid {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .category-card {
+                position: relative;
+                flex: 1;
+                overflow: hidden;
+                transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            }
+
+            /* Card giữa to hơn 2 card bên */
+            .category-card.center {
+                flex: 1.3;
+                height: 600px;
+            }
+
+            .category-card.side {
+                height: 500px;
+            }
+
+            .card-image-wrapper {
+                position: relative;
+                width: 100%;
+                height: 100%;
+            }
+
+            .card-image-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.8s ease;
+            }
+
+            /* Overlay tối dần xuống dưới để nổi chữ */
+            .card-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);
+            }
+
+            .card-content {
+                position: absolute;
+                width: 100%;
+                top: 15%;
+                /* Chữ nằm phía trên như mẫu */
+                left: 0;
+                text-align: center;
+                z-index: 2;
+            }
+
+            .category-name {
+                font-family: 'Montserrat', sans-serif;
+                color: #fff;
+                font-size: 24px;
+                letter-spacing: 4px;
+                text-transform: uppercase;
+                font-weight: 500;
+            }
+
+            /* Nút mũi tên tròn ở dưới */
+            .category-link-btn {
+                position: absolute;
+                bottom: -350px;
+                /* Vị trí tương đối so với top 15% */
+                left: 50%;
+                transform: translateX(-50%);
+                width: 50px;
+                height: 50px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                backdrop-filter: blur(5px);
+                transition: 0.3s;
+            }
+
+            .category-link-btn svg {
+                width: 20px;
+                stroke: #fff;
+                stroke-width: 1.5;
+                fill: none;
+            }
+
+            .category-link-btn:hover {
+                background: #d4af37;
+            }
+
+            /* Hiệu ứng hover cho toàn card */
+            .category-card:hover img {
+                transform: scale(1.1);
+            }
+
+            .category-card:hover .category-name {
+                color: #d4af37;
+            }
+
+            /* Responsive cho mobile */
+            @media (max-width: 992px) {
+                .category-grid {
+                    flex-direction: column;
+                }
+
+                .category-card.center,
+                .category-card.side {
+                    width: 100%;
+                    height: 400px;
+                }
+            }
+        </style>
+    </section>
+    <section class="luxury-bento-section">
+        <div class="container-fluid">
+            <!-- Header: Tiêu đề kiểu tạp chí -->
+            <div class="luxury-header">
+                <div class="title-group">
+                    <span class="eyebrow">BỘ SƯU TẬP NỔI BẬT</span>
+                    <h2 class="display-title"><span>Kiệt Tác</span> <span>Mùi Hương</span></h2>
+                </div>
+                <!-- Link xem tất cả có mũi tên và hiệu ứng -->
+                <a href="bosuutap.html" class="explore-link">
+                    Xem tất cả bộ sưu tập <span class="arrow">→</span>
+                </a>
+            </div>
+
+            <!-- Bố cục Grid -->
+            <div class="bento-grid">
+                <!-- Ô TIÊU ĐIỂM (Slide tự động chuyển 5 sản phẩm - 3 giây) -->
+                <div class="bento-item featured" id="main-feature-card">
+                    <div class="img-wrapper">
+                        <img src="../images/tc1.jpg" alt="Sản phẩm" class="feature-img">
+                    </div>
+                    <div class="info-overlay">
+                        <span class="tag" id="slide-tag">Parfum de Luxe</span>
+                        <a href="/san-pham-1" class="product-link" id="slide-link">
+                            <h3 class="name" id="slide-name">L'ORCHIDÉE NOIRE</h3>
+                        </a>
+                        <p class="price" id="slide-price">4.500.000 VNĐ</p>
+                        <!-- Thanh thời gian chạy trong 3 giây -->
+                        <div class="progress-bar-container">
+                            <div class="progress-line" id="timer-line"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NHÓM CÁC Ô PHỤ -->
+                <div class="secondary-group">
+                    <div class="bento-item medium">
+                        <div class="img-wrapper">
+                            <img src="../images/tc4.jpg" alt="Sản phẩm">
+                        </div>
+                        <div class="mini-info">
+                            <a href="bosuutap.html" class="product-link">
+                                <h4>BỘ SƯU TẬP GIỚI HẠN</h4>
+                            </a>
+                            <a href="bosuutap.html" class="discover-more">Khám phá ngay</a>
+                        </div>
+                    </div>
+
+                    <div class="inner-split">
+                        <div class="bento-item small">
+                            <div class="img-wrapper">
+                                <img src="../images/tc5.jpg" alt="Sản phẩm">
+                            </div>
+                            <div class="mini-info">
+                                <a href="bosuutap.html" class="product-link">
+                                    <h4>TINH TÚY</h4>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bento-item small">
+                            <div class="img-wrapper">
+                                <img src="../images/tc3.jpg" alt="Sản phẩm">
+                            </div>
+                            <div class="mini-info">
+                                <a href="bosuutap.html" class="product-link">
+                                    <h4>QUYẾN RŨ</h4>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            :root {
+                --gold: #d4af37;
+                --black: #0a0a0a;
+                --white: #ffffff;
+                --gray: rgba(255, 255, 255, 0.1);
+            }
+
+            .luxury-bento-section {
+                background-color: var(--black);
+                padding: 100px 4%;
+                color: var(--white);
+                font-family: 'Playfair Display', serif;
+                min-height: 100vh;
+                display: flex;
+                align-items: center;
+            }
+
+            .container-fluid {
+                width: 100%;
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            /* Header */
+            .luxury-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                margin-bottom: 50px;
+            }
+
+            .eyebrow {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 11px;
+                letter-spacing: 5px;
+                color: var(--gold);
+                display: block;
+                margin-bottom: 10px;
+            }
+
+            .display-title {
+                font-size: clamp(32px, 5vw, 52px);
+                font-weight: 400;
+                margin: 0;
+                line-height: 1.1;
+            }
+
+            .display-title span {
+                font-style: italic;
+                color: var(--gold);
+            }
+
+            /* Hiệu ứng mũi tên và link */
+            .explore-link {
+                font-family: 'Montserrat', sans-serif;
+                color: var(--white);
+                text-decoration: none;
+                font-size: 12px;
+                letter-spacing: 2px;
+                border-bottom: 1px solid var(--gray);
+                padding-bottom: 8px;
+                transition: 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+
+            .explore-link .arrow {
+                transition: transform 0.4s ease;
+            }
+
+            .explore-link:hover {
+                color: var(--gold);
+                border-color: var(--gold);
+            }
+
+            .explore-link:hover .arrow {
+                transform: translateX(8px);
+            }
+
+            /* Grid System */
+            .bento-grid {
+                display: grid;
+                grid-template-columns: 1.3fr 1fr;
+                gap: 25px;
+                min-height: 750px;
+            }
+
+            .bento-item {
+                position: relative;
+                background: #111;
+                overflow: hidden;
+                border-radius: 2px;
+            }
+
+            .img-wrapper {
+                width: 100%;
+                height: 100%;
+                position: relative;
+            }
+
+            .img-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 2s cubic-bezier(0.19, 1, 0.22, 1);
+                opacity: 0.5;
+            }
+
+            .bento-item:hover img {
+                transform: scale(1.08);
+                opacity: 0.7;
+            }
+
+            /* Info Overlay cho slide lớn */
+            .info-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                padding: 60px;
+                background: linear-gradient(to top, rgba(0, 0, 0, 1) 15%, transparent 100%);
+                z-index: 5;
+            }
+
+            .tag {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 11px;
+                color: var(--gold);
+                letter-spacing: 4px;
+                text-transform: uppercase;
+            }
+
+            .product-link {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            .name {
+                font-size: clamp(28px, 4vw, 48px);
+                margin: 15px 0;
+                letter-spacing: 3px;
+                transition: 0.3s;
+                font-weight: 400;
+            }
+
+            .product-link:hover .name {
+                color: var(--gold);
+            }
+
+            .price {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 18px;
+                opacity: 0.8;
+                letter-spacing: 1px;
+            }
+
+            /* Progress line */
+            .progress-bar-container {
+                width: 100%;
+                height: 1px;
+                background: rgba(255, 255, 255, 0.1);
+                margin-top: 40px;
+            }
+
+            .progress-line {
+                height: 100%;
+                background: var(--gold);
+                width: 0%;
+            }
+
+            /* Secondary Group */
+            .secondary-group {
+                display: flex;
+                flex-direction: column;
+                gap: 25px;
+            }
+
+            .medium {
+                flex: 1.5;
+                min-height: 350px;
+            }
+
+            .inner-split {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+                flex: 1;
+            }
+
+            .mini-info {
+                position: absolute;
+                bottom: 30px;
+                left: 30px;
+                z-index: 5;
+            }
+
+            .mini-info h4 {
+                font-size: 15px;
+                margin: 0 0 8px 0;
+                letter-spacing: 2px;
+                font-weight: 400;
+            }
+
+            .discover-more {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 11px;
+                color: var(--gold);
+                text-decoration: none;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                border-bottom: 1px solid transparent;
+                transition: 0.3s;
+            }
+
+            .discover-more:hover {
+                border-color: var(--gold);
+            }
+
+            /* RESPONSIVE */
+            @media (max-width: 992px) {
+                .bento-grid {
+                    grid-template-columns: 1fr;
+                    height: auto;
+                    min-height: auto;
+                }
+
+                .featured {
+                    height: 600px;
+                }
+
+                .medium {
+                    height: 450px;
+                }
+
+                .inner-split {
+                    height: 350px;
+                }
+
+                .luxury-bento-section {
+                    padding: 80px 5%;
+                }
+            }
+
+            @media (max-width: 768px) {
+                .luxury-header {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 25px;
+                }
+
+                .info-overlay {
+                    padding: 40px;
+                }
+            }
+        </style>
+
+        <script>
+            const products = [
+                {
+                    name: "L'ORCHIDÉE NOIRE",
+                    price: "4.500.000 VNĐ",
+                    tag: "Bản giao hưởng bóng đêm",
+                    img: "../images/tc6.jpg",
+                    link: "sanpham.html"
+                },
+                {
+                    name: "ROYAL OUD EXTREME",
+                    price: "5.200.000 VNĐ",
+                    tag: "Quyền năng hoàng gia",
+                    img: "../images/tc10.jpg",
+                    link: "sanpham.html"
+                },
+                {
+                    name: "MIDNIGHT JASMINE",
+                    price: "3.850.000 VNĐ",
+                    tag: "Hương hoa nhài đêm",
+                    img: "../images/tc11.jpg",
+                    link: "sanpham.html"
+                },
+                {
+                    name: "VELVET ROSE",
+                    price: "4.100.000 VNĐ",
+                    tag: "Đóa hồng nhung quyến rũ",
+                    img: "../images/tc12.jpg",
+                    link: "sanpham.html"
+                },
+                {
+                    name: "AMBER GOLD",
+                    price: "4.900.000 VNĐ",
+                    tag: "Hổ phách thượng hạng",
+                    img: "../images/tc13.jpg",
+                    link: "sanpham.html"
+                }
+            ];
+
+            let currentIdx = 0;
+            const timerLine = document.getElementById('timer-line');
+            const switchTime = 3000; // Đã đổi thành 3 giây
+
+            function updateSlide() {
+                // Chạy thanh progress
+                timerLine.style.transition = 'none';
+                timerLine.style.width = '0%';
+
+                setTimeout(() => {
+                    timerLine.style.transition = `width ${switchTime}ms linear`;
+                    timerLine.style.width = '100%';
+                }, 50);
+
+                const p = products[currentIdx];
+                const overlay = document.querySelector('.info-overlay');
+                const img = document.querySelector('.feature-img');
+
+                // Hiệu ứng Fade mượt mà
+                overlay.style.transition = 'opacity 0.6s ease';
+                overlay.style.opacity = '0';
+
+                setTimeout(() => {
+                    document.getElementById('slide-name').innerText = p.name;
+                    document.getElementById('slide-price').innerText = p.price;
+                    document.getElementById('slide-tag').innerText = p.tag;
+                    document.getElementById('slide-link').href = p.link;
+                    img.src = p.img;
+                    overlay.style.opacity = '1';
+                }, 500);
+
+                currentIdx = (currentIdx + 1) % products.length;
+            }
+
+            // Chạy slide ngay khi load
+            updateSlide();
+            setInterval(updateSlide, switchTime);
+        </script>
+    </section>
+    <!-- SECTION: Hành trình mũi hương -->
+    <section class="parallax-section">
+        <div class="parallax-bg"></div>
+        <div class="parallax-content">
+            <p class="parallax-subtitle">NGHỆ THUẬT CHẾ TÁC</p>
+            <h2 class="parallax-title">Hành Trình Của Mùi Hương</h2>
+            <p class="parallax-desc">
+                Từ những cánh hoa hồng Grasse đẫm sương mai đến gỗ đàn hương quý hiếm vùng Mysore,
+                mỗi giọt nước hoa là một kiệt tác được kết tinh từ thiên nhiên và sự kiên nhẫn.
+            </p>
+            <a href="hanhtrinh.html" class="parallax-link">Khám phá quy trình</a>
+        </div>
+
+
+        <style>
+            .parallax-section {
+                position: relative;
+                height: 80vh;
+                /* Độ cao vừa phải để tạo hiệu ứng */
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                overflow: hidden;
+                background-color: #000;
+            }
+
+            /* Hình nền chuyển động chậm */
+            .parallax-bg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 120%;
+                /* Cao hơn section để có khoảng trượt */
+                background-image: url('images/scent-process.jpg');
+                /* Má thay hình chụp nghệ thuật vào đây */
+                background-attachment: fixed;
+                /* Hiệu ứng Parallax cơ bản */
+                background-size: cover;
+                background-position: center;
+                z-index: 1;
+                opacity: 0.6;
+            }
+
+            .parallax-content {
+                position: relative;
+                z-index: 2;
+                text-align: center;
+                color: #fff;
+                max-width: 700px;
+                padding: 0 20px;
+            }
+
+            .parallax-subtitle {
+                color: #d4af37;
+                letter-spacing: 6px;
+                font-size: 12px;
+                margin-bottom: 20px;
+            }
+
+            .parallax-title {
+                font-family: 'Playfair Display', serif;
+                font-size: clamp(32px, 5vw, 50px);
+                font-weight: 400;
+                margin-bottom: 30px;
+                letter-spacing: 2px;
+            }
+
+            .parallax-desc {
+                font-family: 'Montserrat', sans-serif;
+                font-weight: 300;
+                line-height: 1.8;
+                font-size: 16px;
+                color: rgba(255, 255, 255, 0.8);
+                margin-bottom: 40px;
+            }
+
+            .parallax-link {
+                color: #fff;
+                text-decoration: none;
+                font-size: 12px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                border-bottom: 1px solid #d4af37;
+                padding-bottom: 5px;
+                transition: 0.3s;
+            }
+
+            .parallax-link:hover {
+                color: #d4af37;
+                letter-spacing: 5px;
+            }
+
+            /* Responsive cho mobile */
+            @media (max-width: 768px) {
+                .parallax-bg {
+                    background-attachment: scroll;
+                    /* Mobile ko hỗ trợ fixed tốt nên để scroll cho mượt */
+                }
+
+                .parallax-section {
+                    height: 60vh;
+                }
+            }
+        </style>
+    </section>
+    <!-- SECTION: Hướng dẫn chọn mùi -->
+    <section class="scent-finder-section">
+        <div class="finder-container">
+            <!-- Bên trái: Hình ảnh nghệ thuật gợi cảm xúc -->
+            <div class="finder-image">
+                <img src="../images/huongdan.jpg" alt="Guide to choosing perfume">
+                <div class="image-border"></div>
+            </div>
+
+            <!-- Bên phải: Nội dung lời mời -->
+            <div class="finder-text">
+                <p class="finder-subtitle">HƯỚNG DẪN CHỌN MÙI </p>
+                <h2 class="finder-title">Tìm kiếm bản sắc riêng của bạn</h2>
+                <p class="finder-description">
+                    Mùi hương là ngôn ngữ không lời. Hãy để chúng tôi giúp bạn chọn lựa hương thơm
+                    phản chiếu rõ nhất cá tính và những xúc cảm ẩn sâu bên trong bạn.
+                </p>
+                <a href="huongdan.html" class="btn-guide">
+                    Bắt đầu khám phá
+                    <svg width="20" height="10" viewBox="0 0 40 10" fill="none" stroke="#d4af37" stroke-width="1">
+                        <path d="M0 5H38M38 5L34 1M38 5L34 9" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+
+        <style>
+            .scent-finder-section {
+                background-color: #000;
+                padding: 150px 5%;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .finder-container {
+                max-width: 1100px;
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                gap: 80px;
+                align-items: center;
+            }
+
+            /* Hiệu ứng hình ảnh có khung lồng */
+            .finder-image {
+                position: relative;
+                padding: 20px;
+            }
+
+            .finder-image img {
+                width: 100%;
+                height: auto;
+                display: block;
+                filter: brightness(0.8);
+                transition: 0.5s;
+            }
+
+            .image-border {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 80%;
+                height: 80%;
+                border: 1px solid #d4af37;
+                z-index: -1;
+                transition: 0.5s;
+            }
+
+            .finder-image:hover img {
+                filter: brightness(1);
+                transform: translate(10px, 10px);
+            }
+
+            .finder-image:hover .image-border {
+                transform: translate(-10px, -10px);
+            }
+
+            /* Nội dung văn bản */
+            .finder-subtitle {
+                color: #d4af37;
+                letter-spacing: 5px;
+                font-size: 12px;
+                margin-bottom: 20px;
+            }
+
+            .finder-title {
+                font-family: 'Playfair Display', serif;
+                font-size: 42px;
+                color: #fff;
+                line-height: 1.3;
+                margin-bottom: 30px;
+                font-weight: 400;
+            }
+
+            .finder-description {
+                font-family: 'Montserrat', sans-serif;
+                color: #888;
+                line-height: 1.8;
+                font-size: 15px;
+                margin-bottom: 40px;
+                max-width: 450px;
+            }
+
+            /* Nút bấm kèm mũi tên */
+            .btn-guide {
+                display: inline-flex;
+                align-items: center;
+                gap: 15px;
+                color: #fff;
+                text-decoration: none;
+                font-size: 13px;
+                letter-spacing: 3px;
+                text-transform: uppercase;
+                transition: 0.3s;
+            }
+
+            .btn-guide svg {
+                transition: 0.4s ease;
+            }
+
+            .btn-guide:hover {
+                color: #d4af37;
+            }
+
+            .btn-guide:hover svg {
+                transform: translateX(10px);
+            }
+
+            /* Mobile: Chuyển về 1 cột */
+            @media (max-width: 992px) {
+                .finder-container {
+                    grid-template-columns: 1fr;
+                    gap: 50px;
+                    text-align: center;
+                }
+
+                .finder-description {
+                    margin: 0 auto 40px;
+                }
+
+                .btn-guide {
+                    justify-content: center;
+                }
+
+                .image-border {
+                    display: none;
+                    /* Mobile bỏ bớt chi tiết cho nhẹ */
+                }
+            }
+        </style>
+    </section>
+    <!--Triết Lý-->
+    <section class="dhv-brand-philosophy-dark">
+        <div class="philosophy-container">
+
+            <!-- Header -->
+            <div class="philosophy-header">
+                <span class="eyebrow">UY TÍN CỦA DHV PERFUME</span>
+                <h2 class="philosophy-title">Triết lý của sự <span>Hoàn mỹ</span></h2>
+                <div class="gold-divider"></div>
+            </div>
+
+            <!-- Grid 4 cột -->
+            <div class="philosophy-grid">
+
+                <!-- Cột 1: Tinh hoa -->
+                <div class="philosophy-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" />
+                        </svg>
+                    </div>
+                    <h3>Tinh Hoa Nghệ Nhân</h3>
+                    <p>Mỗi giọt tinh dầu là một lời cam kết về sự hoàn hảo, được chắt lọc bởi bàn tay của những bậc thầy
+                        tận tâm.</p>
+                </div>
+
+                <!-- Cột 2: Độc bản -->
+                <div class="philosophy-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" />
+                            <path d="M12 6V12L16 14" />
+                        </svg>
+                    </div>
+                    <h3>Dấu Ấn Độc Bản</h3>
+                    <p>Chúng tôi tạo ra những tầng hương ôm trọn cá tính, tôn vinh nét đẹp riêng biệt không thể hòa lẫn.
+                    </p>
+                </div>
+
+                <!-- Cột 3: Thượng hạng -->
+                <div class="philosophy-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M12 3L21 7.5V16.5L12 21L3 16.5V7.5L12 3Z" />
+                            <path d="M12 12L21 7.5M12 12L3 7.5M12 12V21" />
+                        </svg>
+                    </div>
+                    <h3>Chất Liệu Thượng Hạng</h3>
+                    <p>Từ cánh hồng Grasse đến gỗ trầm quý hiếm, mọi nguyên liệu đều được tuyển chọn khắt khe nhất.</p>
+                </div>
+
+                <!-- Cột 4: Đặc quyền -->
+                <div class="philosophy-card">
+                    <div class="card-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.84-8.84 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </div>
+                    <h3>Trải Nghiệm Đặc Quyền</h3>
+                    <p>Tại DHV, chúng tôi lắng nghe và thấu hiểu để biến mọi giấc mơ mùi hương của bạn thành hiện thực.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+
+        <style>
+            .dhv-brand-philosophy-dark {
+                background-color: #0a0a0a;
+                /* Đen sâu đồng bộ với section trên */
+                padding: 120px 5%;
+                font-family: 'Playfair Display', serif;
+                color: #ffffff;
+            }
+
+            .philosophy-container {
+                max-width: 1400px;
+                margin: 0 auto;
+            }
+
+            .philosophy-header {
+                text-align: center;
+                margin-bottom: 100px;
+            }
+
+            .eyebrow {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 11px;
+                letter-spacing: 6px;
+                color: #d4af37;
+                /* Chuyển màu này sang Gold cho nổi trên nền đen */
+                display: block;
+                margin-bottom: 15px;
+                text-transform: uppercase;
+            }
+
+            .philosophy-title {
+                font-size: clamp(32px, 5vw, 50px);
+                font-weight: 400;
+                letter-spacing: 2px;
+            }
+
+            .philosophy-title span {
+                font-style: italic;
+                color: #d4af37;
+            }
+
+            .gold-divider {
+                width: 50px;
+                height: 1px;
+                background-color: #d4af37;
+                margin: 35px auto 0;
+            }
+
+            /* Grid */
+            .philosophy-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 20px;
+            }
+
+            .philosophy-card {
+                text-align: center;
+                padding: 50px 30px;
+                background: #111;
+                /* Màu nền nhẹ hơn một chút để tạo khối bento */
+                transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+                border: 1px solid #1a1a1a;
+            }
+
+            .philosophy-card:hover {
+                background: #161616;
+                border-color: #d4af37;
+                transform: translateY(-10px);
+            }
+
+            /* Icon SVG sang trọng */
+            .card-icon {
+                width: 40px;
+                height: 40px;
+                margin: 0 auto 35px auto;
+                color: #d4af37;
+            }
+
+            .card-icon svg {
+                width: 100%;
+                height: 100%;
+            }
+
+            .philosophy-card h3 {
+                font-size: 16px;
+                font-weight: 400;
+                margin-bottom: 25px;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: #fff;
+            }
+
+            .philosophy-card p {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 13px;
+                line-height: 2;
+                color: #999;
+                font-weight: 300;
+            }
+
+            /* Tương thích Mobile */
+            @media (max-width: 1024px) {
+                .philosophy-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 650px) {
+                .philosophy-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .dhv-brand-philosophy-dark {
+                    padding: 80px 5%;
+                }
+            }
+        </style>
+    </section>
+    <!-- SECTION: Đánh giá -->
+    <section class="testimonial-luxury-dark">
+        <div class="testimonial-container">
+            <!-- Tiêu đề nhỏ phía trên -->
+            <p class="testimonial-subtitle">Đánh Giá Khách Hàng </p>
+
+            <div class="testimonial-wrapper">
+                <!-- Slide 1: Thúy Vy -->
+                <div class="testimonial-slide active">
+                    <div class="avatar-circle">
+                        <img src="../images/thuyvy.jpg" alt="Thúy Vy">
+                    </div>
+                    <blockquote class="testimonial-quote">
+                        "Dịch vụ tư vấn mùi hương cá nhân thực sự làm tôi ấn tượng. Rất chuyên nghiệp!"
+                    </blockquote>
+                    <p class="testimonial-author">THÚY VY</p>
+                </div>
+
+                <!-- Slide 2: Kim Hệ -->
+                <div class="testimonial-slide">
+                    <div class="avatar-circle">
+                        <img src="../images/kimhe.jpg" alt="Kim Hệ">
+                    </div>
+                    <blockquote class="testimonial-quote">
+                        "Mùi hương của DHV không chỉ là nước hoa, nó là một trải nghiệm cảm xúc đầy tinh tế."
+                    </blockquote>
+                    <p class="testimonial-author">KIM HỆ</p>
+                </div>
+
+                <!-- Slide 3: Mỹ Duyên -->
+                <div class="testimonial-slide">
+                    <div class="avatar-circle">
+                        <img src="../images/myduyen.jpg" alt="Mỹ Duyên">
+                    </div>
+                    <blockquote class="testimonial-quote">
+                        "Tôi đã tìm thấy bản ngã của mình qua từng nốt hương. Một sự kết hợp hoàn hảo."
+                    </blockquote>
+                    <p class="testimonial-author">MỸ DUYÊN</p>
+                </div>
+
+                <!-- Slide 4: Kim Huệ -->
+                <div class="testimonial-slide">
+                    <div class="avatar-circle">
+                        <img src="../images/kimhue.jpg" alt="Kim Huệ">
+                    </div>
+                    <blockquote class="testimonial-quote">
+                        "Sự tỉ mỉ trong cách đóng gói và dịch vụ chuyên nghiệp đã thuyết phục tôi hoàn toàn."
+                    </blockquote>
+                    <p class="testimonial-author">KIM HUỆ</p>
+                </div>
+            </div>
+
+            <!-- Điều hướng Dots thanh dài -->
+            <div class="testimonial-pagination">
+                <span class="pagination-dot active" onclick="currentSlide(0)"></span>
+                <span class="pagination-dot" onclick="currentSlide(1)"></span>
+                <span class="pagination-dot" onclick="currentSlide(2)"></span>
+                <span class="pagination-dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+
+        <style>
+            /* CSS Gộp cho Section Đánh Giá Tone Đen Gold */
+            .testimonial-luxury-dark {
+                background-color: #000;
+                /* Nền đen tuyền đồng bộ toàn trang */
+                padding: 120px 20px;
+                text-align: center;
+                font-family: 'Playfair Display', serif;
+                position: relative;
+                overflow: hidden;
+            }
+
+            .testimonial-container {
+                max-width: 900px;
+                margin: 0 auto;
+                position: relative;
+                z-index: 2;
+            }
+
+            .testimonial-subtitle {
+                font-family: 'Montserrat', sans-serif;
+                letter-spacing: 6px;
+                font-size: 12px;
+                color: #d4af37;
+                /* Vàng Gold điểm nhấn */
+                margin-bottom: 50px;
+                text-transform: uppercase;
+            }
+
+            .testimonial-wrapper {
+                position: relative;
+                min-height: 380px;
+            }
+
+            .testimonial-slide {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                opacity: 0;
+                visibility: hidden;
+                transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            }
+
+            .testimonial-slide.active {
+                opacity: 1;
+                visibility: visible;
+                position: relative;
+            }
+
+            /* Avatar tròn viền mảnh chuẩn mẫu */
+            .avatar-circle {
+                width: 100px;
+                height: 100px;
+                margin: 0 auto 40px;
+                border-radius: 50%;
+                border: 1px solid rgba(212, 175, 55, 0.5);
+                padding: 5px;
+                background: #0a0a0a;
+            }
+
+            .avatar-circle img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                filter: grayscale(100%);
+                /* Trắng đen cho đồng bộ Dark Mode */
+                transition: 0.5s ease;
+            }
+
+            .testimonial-slide.active .avatar-circle img {
+                filter: grayscale(0%);
+                /* Hiện màu khi slide đang active */
+            }
+
+            .testimonial-quote {
+                font-size: clamp(20px, 4vw, 28px);
+                font-style: italic;
+                color: #ffffff;
+                /* Chữ trắng sáng cho nổi bật trên nền đen */
+                line-height: 1.6;
+                margin-bottom: 30px;
+                font-weight: 400;
+                max-width: 750px;
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .testimonial-author {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 13px;
+                letter-spacing: 4px;
+                color: #d4af37;
+                /* Tên màu vàng Gold */
+                font-weight: 500;
+            }
+
+            /* Pagination chuẩn mẫu má gửi */
+            .testimonial-pagination {
+                display: flex;
+                justify-content: center;
+                gap: 12px;
+                margin-top: 50px;
+            }
+
+            .pagination-dot {
+                width: 8px;
+                height: 8px;
+                background: rgba(255, 255, 255, 0.2);
+                border-radius: 50%;
+                cursor: pointer;
+                transition: 0.4s;
+            }
+
+            .pagination-dot.active {
+                width: 35px;
+                /* Thanh dài chuẩn mẫu */
+                border-radius: 10px;
+                background: #d4af37;
+            }
+
+            @media (max-width: 768px) {
+                .testimonial-luxury-dark {
+                    padding: 80px 20px;
+                }
+
+                .testimonial-quote {
+                    font-size: 18px;
+                }
+
+                .testimonial-wrapper {
+                    min-height: 450px;
+                }
+            }
+        </style>
+
+        <script>
+            let slideIdx = 0;
+            const slides = document.querySelectorAll('.testimonial-slide');
+            const dots = document.querySelectorAll('.pagination-dot');
+
+            function showTestimonial(n) {
+                slides.forEach(s => s.classList.remove('active'));
+                dots.forEach(d => d.classList.remove('active'));
+
+                slides[n].classList.add('active');
+                dots[n].classList.add('active');
+            }
+
+            function currentSlide(n) {
+                slideIdx = n;
+                showTestimonial(slideIdx);
+                resetTimer();
+            }
+
+            function autoFlip() {
+                slideIdx = (slideIdx + 1) % slides.length;
+                showTestimonial(slideIdx);
+            }
+
+            let timer = setInterval(autoFlip, 5000);
+
+            function resetTimer() {
+                clearInterval(timer);
+                timer = setInterval(autoFlip, 5000);
+            }
+        </script>
+    </section>
+
+    <!-- SECTION: CÂU HỎI THƯỜNG GẶP (FAQS) LUXURY ACCORDION -->
+    <section class="dhv-faq-section" id="faq-section">
+        <div class="faq-container">
+            <div class="faq-header">
+                <span class="faq-sub-title">Giải đáp cùng Trợ Lý Ảo</span>
+                <h2 class="faq-main-title">CÂU HỎI THƯỜNG GẶP</h2>
+                <div class="faq-gold-line"></div>
+            </div>
+
+            <div class="faq-accordion-list">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Làm thế nào để tôi chọn được mùi hương nước hoa phù hợp nhất với bản thân?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Để tìm kiếm nốt hương định mệnh cho riêng mình, DHV Perfume trân trọng mời Quý khách ghé thăm
+                            trang <a href="huongdan.html" class="faq-link-gold">Bản Đồ Khứu Giác</a> của chúng tôi. Tại
+                            đây, Quý khách có thể tự do lọc nhóm hương theo phong cách cảm xúc cá nhân. Ngoài ra, Quý
+                            khách cũng có thể trò chuyện trực tiếp với Trợ lý ảo ở góc phải màn hình để được tư vấn mùi
+                            hương tức thì!</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Nước hoa DHV Perfume lưu hương trong bao lâu và có đảm bảo chính hãng không?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Tất cả tuyệt tác mùi hương tại DHV Perfume đều được chế tác từ tinh dầu nhập khẩu cao cấp
+                            100% chính hãng từ Pháp và Ý, sở hữu nồng độ tinh dầu Extrait de Parfum thượng hạng. Thời
+                            gian lưu hương thực tế kéo dài từ <strong>8 - 12 tiếng trên da</strong> và lên tới
+                            <strong>24 - 48 tiếng trên quần áo</strong> tùy thuộc vào cơ địa và môi trường sử dụng của
+                            Quý khách.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Chính sách đổi trả sản phẩm của DHV Perfume được áp dụng như thế nào?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nhằm đem lại trải nghiệm mua sắm xa xỉ an tâm tuyệt đối, DHV Perfume hỗ trợ <strong>đổi trả
+                                sản phẩm trong vòng 7 ngày</strong> kể từ khi nhận hàng. Yêu cầu sản phẩm đổi trả phải
+                            còn nguyên lớp seal nilon bao kiếng bên ngoài hộp, chưa qua sử dụng. Đối với các trường hợp
+                            lỗi vòi xịt hoặc nứt vỡ do vận chuyển, chúng tôi sẽ tiến hành đổi mới hoàn toàn miễn phí
+                            100%.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Tôi có thể đặt giao hàng hỏa tốc không? Showroom của shop mở cửa khi nào?</span>
+                        <span class="faq-icon"><i class="fa-solid fa-plus"></i></span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Chúng tôi hỗ trợ <strong>giao hàng hỏa tốc trong vòng 2 giờ</strong> tại khu vực TP. Hồ Chí
+                            Minh. Với các tỉnh thành khác, thời gian nhận hàng từ 1 - 3 ngày và hoàn toàn miễn phí vận
+                            chuyển cho đơn hàng từ 1.000.000đ. Showroom chính thức của DHV Perfume tại số <strong>12
+                                Nguyễn Văn Bảo, Gò Vấp, HCM</strong> luôn mở cửa nồng hậu chào đón quý khách từ
+                            <strong>9:00 đến 22:00 hàng ngày</strong> (kể cả cuối tuần và ngày lễ).</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <style>
+            .dhv-faq-section {
+                background-color: #070707;
+                padding: 100px 5%;
+                border-top: 1px solid #111;
+                position: relative;
+            }
+
+            .faq-container {
+                max-width: 900px;
+                margin: 0 auto;
+            }
+
+            .faq-header {
+                text-align: center;
+                margin-bottom: 60px;
+            }
+
+            .faq-sub-title {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 11px;
+                letter-spacing: 4px;
+                color: #d4af37;
+                text-transform: uppercase;
+                display: block;
+                margin-bottom: 15px;
+            }
+
+            .faq-main-title {
+                font-family: 'Playfair Display', serif;
+                font-size: clamp(26px, 4vw, 36px);
+                color: #fff;
+                font-weight: 400;
+                letter-spacing: 2px;
+                margin: 0;
+            }
+
+            .faq-gold-line {
+                width: 60px;
+                height: 1px;
+                background: #d4af37;
+                margin: 25px auto 0;
+            }
+
+            .faq-accordion-list {
+                display: flex;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .faq-item {
+                border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+                padding-bottom: 15px;
+                transition: all 0.3s ease;
+            }
+
+            .faq-question {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 15px 5px;
+                cursor: pointer;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 14.5px;
+                font-weight: 500;
+                color: #eee;
+                letter-spacing: 0.5px;
+                transition: all 0.3s ease;
+                user-select: none;
+            }
+
+            .faq-question:hover {
+                color: #d4af37;
+            }
+
+            .faq-icon {
+                color: #d4af37;
+                font-size: 12px;
+                transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+                width: 25px;
+                height: 25px;
+                border: 1px solid rgba(212, 175, 55, 0.2);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                background: rgba(212, 175, 55, 0.02);
+            }
+
+            .faq-item:hover .faq-icon {
+                border-color: #d4af37;
+                box-shadow: 0 0 10px rgba(212, 175, 55, 0.15);
+            }
+
+            .faq-answer {
+                max-height: 0;
+                opacity: 0;
+                overflow: hidden;
+                transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+                padding: 0 5px;
+            }
+
+            .faq-answer p {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 13.5px;
+                color: #999;
+                line-height: 1.85;
+                margin: 0;
+                padding: 5px 0 15px;
+            }
+
+            .faq-link-gold {
+                color: #d4af37;
+                text-decoration: none;
+                border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+                transition: all 0.3s ease;
+            }
+
+            .faq-link-gold:hover {
+                border-color: #d4af37;
+                color: #fff;
+            }
+
+            /* Trạng thái Active mở rộng Accordion */
+            .faq-item.faq-active .faq-answer {
+                max-height: 250px;
+                opacity: 1;
+            }
+
+            .faq-item.faq-active .faq-question {
+                color: #d4af37;
+            }
+
+            .faq-item.faq-active .faq-icon {
+                transform: rotate(135deg);
+                /* Xoay dấu + thành dấu x */
+                background: #d4af37;
+                color: #000;
+                border-color: #d4af37;
+            }
+
+            @media (max-width: 768px) {
+                .dhv-faq-section {
+                    padding: 70px 6%;
+                }
+
+                .faq-question {
+                    font-size: 13.5px;
+                    gap: 15px;
+                }
+
+                .faq-answer p {
+                    font-size: 12.5px;
+                }
+            }
+        </style>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                const faqQuestions = document.querySelectorAll(".dhv-faq-section .faq-question");
+                faqQuestions.forEach(q => {
+                    q.addEventListener("click", function () {
+                        const item = this.parentElement;
+                        const isActive = item.classList.contains("faq-active");
+
+                        // Đóng tất cả câu hỏi khác để tạo hiệu ứng accordion sang trọng duy nhất
+                        document.querySelectorAll(".dhv-faq-section .faq-item").forEach(el => {
+                            el.classList.remove("faq-active");
+                        });
+
+                        // Nếu trước đó chưa active thì mở ra
+                        if (!isActive) {
+                            item.classList.add("faq-active");
+                        }
+                    });
+                });
+            });
+        </script>
+    </section>
+
+    <section class="dhv-newsletter">
+        <div class="newsletter-wrapper">
+            <!-- Bên trái: Hình ảnh (Má thay link hình thư mục vào đây) -->
+            <div class="newsletter-image">
+                <img src="../images/tc9.jpg" alt="DHV Membership" class="parallax-img">
+            </div>
+
+            <!-- Bên phải: Form đăng ký -->
+            <div class="newsletter-content">
+                <div class="content-inner">
+                    <span class="sub-title">Đăng ký thành viên</span>
+                    <h2 class="main-title">Trở thành <span>Thượng khách</span></h2>
+                    <p class="desc">Nhận đặc quyền trải nghiệm những bộ sưu tập mới nhất và ưu đãi riêng biệt từ DHV
+                        Perfume.</p>
+
+                    <form class="subscribe-form" onsubmit="return false;">
+                        <div class="input-group">
+                            <input type="email" placeholder="Địa chỉ Email của bạn..." required>
+                            <button type="submit" class="btn-submit">
+                                GỬI NGAY <span class="btn-arrow">→</span>
+                            </button>
+                        </div>
+                        <label class="checkbox-container">
+                            Tôi đồng ý với chính sách bảo mật của DHV
+                            <input type="checkbox" checked>
+                            <span class="checkmark"></span>
+                        </label>
+                    </form>
+                    <!-- thông báo -->
+                    <div id="newsletter-message"
+                        style="margin-top: 15px; font-size: 13px; display: none; font-family: 'Montserrat', sans-serif;">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <style>
+            .dhv-newsletter {
+                background-color: #000;
+                padding: 100px 5%;
+                overflow: hidden;
+            }
+
+            .newsletter-wrapper {
+                max-width: 1300px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 1fr 1.2fr;
+                /* Chia đôi màn hình */
+                background-color: #0a0a0a;
+                border: 1px solid #1a1a1a;
+                min-height: 550px;
+            }
+
+            /* Phần hình ảnh */
+            .newsletter-image {
+                position: relative;
+                overflow: hidden;
+            }
+
+            .newsletter-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1);
+                opacity: 0.7;
+            }
+
+            .newsletter-image:hover img {
+                transform: scale(1.1);
+            }
+
+            .image-overlay {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                border: 1px solid rgba(212, 175, 55, 0.5);
+                padding: 20px 40px;
+            }
+
+            .since {
+                color: #d4af37;
+                letter-spacing: 5px;
+                font-size: 12px;
+            }
+
+            /* Phần nội dung Form */
+            .newsletter-content {
+                display: flex;
+                align-items: center;
+                padding: 60px;
+                background-image: radial-gradient(circle at top right, #111 0%, #0a0a0a 100%);
+            }
+
+            .sub-title {
+                font-family: 'Montserrat', sans-serif;
+                font-size: 11px;
+                letter-spacing: 5px;
+                color: #d4af37;
+                display: block;
+                margin-bottom: 20px;
+            }
+
+            .main-title {
+                font-family: 'Playfair Display', serif;
+                font-size: clamp(28px, 4vw, 40px);
+                color: #fff;
+                margin-bottom: 25px;
+                font-weight: 400;
+            }
+
+            .main-title span {
+                font-style: italic;
+                color: #d4af37;
+            }
+
+            .desc {
+                font-family: 'Montserrat', sans-serif;
+                color: #888;
+                line-height: 1.8;
+                margin-bottom: 40px;
+                font-size: 14px;
+            }
+
+            /* Input & Button */
+            .input-group {
+                display: flex;
+                border-bottom: 1px solid #333;
+                padding-bottom: 10px;
+                transition: border-color 0.4s;
+                margin-bottom: 20px;
+            }
+
+            .input-group:focus-within {
+                border-color: #d4af37;
+            }
+
+            .input-group input {
+                flex: 1;
+                background: transparent;
+                border: none;
+                color: #fff;
+                font-family: 'Montserrat', sans-serif;
+                padding: 10px 0;
+                outline: none;
+            }
+
+            .btn-submit {
+                background: transparent;
+                border: none;
+                color: #d4af37;
+                font-family: 'Montserrat', sans-serif;
+                font-size: 12px;
+                letter-spacing: 2px;
+                cursor: pointer;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                transition: 0.3s;
+            }
+
+            .btn-submit:hover {
+                gap: 20px;
+                /* Hiệu ứng mũi tên đẩy ra khi hover */
+            }
+
+            /* Checkbox tùy chỉnh */
+            .checkbox-container {
+                display: block;
+                position: relative;
+                padding-left: 30px;
+                cursor: pointer;
+                font-size: 12px;
+                color: #555;
+                font-family: 'Montserrat', sans-serif;
+            }
+
+            .checkbox-container input {
+                display: none;
+            }
+
+            .checkmark {
+                position: absolute;
+                top: 0;
+                left: 0;
+                height: 18px;
+                width: 18px;
+                border: 1px solid #333;
+            }
+
+            .checkbox-container input:checked~.checkmark {
+                background-color: #d4af37;
+                border-color: #d4af37;
+            }
+
+            /* Mobile */
+            @media (max-width: 992px) {
+                .newsletter-wrapper {
+                    grid-template-columns: 1fr;
+                }
+
+                .newsletter-image {
+                    height: 300px;
+                }
+
+                .newsletter-content {
+                    padding: 40px;
+                }
+            }
+        </style>
+        <script>
+            document.addEventListener("DOMContentLoaded", function () {
+                // 1. Hiệu ứng hiện dần khi cuộn trang (Giữ nguyên của m)
+                const observerOptions = { threshold: 0.2 };
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.style.opacity = "1";
+                            entry.target.style.transform = "translateY(0)";
+                        }
+                    });
+                }, observerOptions);
+
+                const newsletter = document.querySelector('.newsletter-wrapper');
+                if (newsletter) {
+                    newsletter.style.opacity = "0";
+                    newsletter.style.transform = "translateY(50px)";
+                    newsletter.style.transition = "all 1s cubic-bezier(0.19, 1, 0.22, 1)";
+                    observer.observe(newsletter);
+                }
+
+                // 2. LOGIC XỬ LÝ ĐĂNG KÝ
+                const subscribeForm = document.querySelector('.subscribe-form');
+                const btnSubmit = subscribeForm ? subscribeForm.querySelector('.btn-submit') : null;
+                const emailInput = subscribeForm ? subscribeForm.querySelector('input[type="email"]') : null;
+                const checkbox = subscribeForm ? subscribeForm.querySelector('input[type="checkbox"]') : null;
+
+                if (subscribeForm && btnSubmit && emailInput && checkbox) {
+                    subscribeForm.addEventListener('submit', function (e) {
+                        e.preventDefault(); // Chặn load lại trang
+
+                        const email = emailInput.value.trim();
+
+                        if (!email) {
+                            showToast("Vui lòng nhập địa chỉ email của bạn.", false);
+                            return;
+                        }
+
+                        // Kiểm tra định dạng email bằng regex
+                        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                        if (!emailRegex.test(email)) {
+                            showToast("Email không đúng định dạng. Vui lòng nhập lại.", false);
+                            return;
+                        }
+
+                        // Kiểm tra xem đã tích đồng ý chính sách chưa
+                        if (!checkbox.checked) {
+                            showToast("Vui lòng tích chọn đồng ý với chính sách bảo mật của DHV.", false);
+                            return;
+                        }
+
+                        // Kiểm tra xem email đã được đăng ký trước đó chưa trong localStorage
+                        let registeredEmails = JSON.parse(localStorage.getItem('memberEmails')) || [];
+                        if (registeredEmails.includes(email)) {
+                            showToast("Thượng khách đã là thành viên đặc quyền của DHV Perfume!", true);
+                            emailInput.value = "";
+                            return;
+                        }
+
+                        // Giả lập trạng thái đang gửi
+                        btnSubmit.innerHTML = "ĐANG GỬI...";
+                        btnSubmit.style.pointerEvents = "none";
+
+                        setTimeout(() => {
+                            // Lưu email vào localStorage để lưu vết thành viên
+                            registeredEmails.push(email);
+                            localStorage.setItem('memberEmails', JSON.stringify(registeredEmails));
+
+                            // Hiển thị thông báo thành công trượt mạ vàng siêu đẹp
+                            showToast("Chúc mừng Thượng khách! Đăng ký thành viên thành công.", true);
+
+                            // Xóa trắng form
+                            emailInput.value = "";
+
+                            // Trả lại nút bấm cũ
+                            btnSubmit.innerHTML = 'GỬI NGAY <span class="btn-arrow">→</span>';
+                            btnSubmit.style.pointerEvents = "auto";
+                        }, 1200); // Đợi 1.2s tạo hiệu ứng gửi dữ liệu thực tế
+                    });
+                }
+
+                // Hàm hiển thị Toast thông báo bay lơ lửng chuẩn thương hiệu xa xỉ
+                function showToast(message, isSuccess = true) {
+                    const existing = document.getElementById('homeNewsletterToast');
+                    if (existing) existing.remove();
+
+                    const toast = document.createElement('div');
+                    toast.id = 'homeNewsletterToast';
+                    toast.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(10, 10, 10, 0.96);
+            color: #fff;
+            border: 1px solid ${isSuccess ? '#d4af37' : '#ff4d4d'};
+            padding: 15px 25px;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 999999;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 4px;
+        `;
+
+                    const icon = isSuccess ?
+                        `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>` :
+                        `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ff4d4d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+                    toast.innerHTML = `${icon} <span style="line-height: 1.4;">${message}</span>`;
+                    document.body.appendChild(toast);
+
+                    // Slide & Fade in
+                    setTimeout(() => {
+                        toast.style.opacity = '1';
+                        toast.style.transform = 'translateY(0)';
+                    }, 50);
+
+                    // Slide & Fade out
+                    setTimeout(() => {
+                        toast.style.opacity = '0';
+                        toast.style.transform = 'translateY(20px)';
+                        setTimeout(() => toast.remove(), 400);
+                    }, 4000);
+                }
+            });
+        </script>
+    </section>
+    <section class="blog-container" id="news-section">
+        <div class="blog-header">
+            <span class="sub-title">Khám phá thế giới mùi hương</span>
+            <h2 class="main-title">DHV MAGAZINE</h2>
+            <div class="header-line"></div>
+        </div>
+
+        <div class="blog-grid">
+            <!-- Bài viết 1 -->
+            <article class="blog-card">
+                <div class="blog-thumb">
+                    <img src="../images/tc1.jpg" alt="Lưu hương">
+                    <span class="category-tag">Bí quyết</span>
+                </div>
+                <div class="blog-info">
+                    <span class="post-date">05 Tháng 5, 2026</span>
+                    <h3>Nghệ thuật lưu hương: Bí quyết xịt nước hoa suốt 24h</h3>
+                    <p>Khám phá những điểm "vàng" trên cơ thể giúp nốt hương Midnight Jasmine lan tỏa tinh tế nhất...
+                    </p>
+                    <a href="blog1.html" class="btn-read">Khám phá ngay <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </article>
+
+            <!-- Bài viết 2 -->
+            <article class="blog-card">
+                <div class="blog-thumb">
+                    <img src="../images/blog.jpg" alt="Mùi hương gỗ">
+                    <span class="category-tag">Xu hướng</span>
+                </div>
+                <div class="blog-info">
+                    <span class="post-date">02 Tháng 5, 2026</span>
+                    <h3>Xu hướng sử dụng nốt hương Gỗ (Woody) năm 2026</h3>
+                    <p>Tại sao giới thượng lưu lại phát cuồng vì Oud Immortel? Cùng giải mã sức hút của sự quyền lực...
+                    </p>
+                    <a href="blog2.html" class="btn-read">Khám phá ngay <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </article>
+
+            <!-- Bài viết 3 -->
+            <article class="blog-card">
+                <div class="blog-thumb">
+                    <img src="../images/sp9.jpg" alt="Iris Noble">
+                    <span class="category-tag">Đặc quyền</span>
+                </div>
+                <div class="blog-info">
+                    <span class="post-date">28 Tháng 4, 2026</span>
+                    <h3>Hành trình tạo nên Iris Noble - Tuyệt tác 7.200.000đ</h3>
+                    <p>Chiêm ngưỡng quy trình chưng cất hoa diên vĩ quý hiếm để tạo nên dòng nước hoa đắt giá nhất của
+                        DHV...</p>
+                    <a href="blog3.html" class="btn-read">Khám phá ngay <i class="fa-solid fa-arrow-right-long"></i></a>
+                </div>
+            </article>
+        </div>
+    </section>
+    <script src="../javascript/cart.js"></script>
+    <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,423 @@
+:root {
+        --gold: #d4af37; /* Vàng hoàng gia */
+        --bg-dark: #070707;
+        --bg-lighter: #0f0f0f;
+        --text-main: #f5f5f5;
+        --text-muted: #888;
+        --serif: 'Cormorant Garamond', serif;
+        --sans: 'Montserrat', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background-color: var(--bg-dark);
+        color: var(--text-main);
+        font-family: var(--sans);
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 0 5vw;
+    }
+
+    /* =========================================
+       SECTION 1: THE VISION (NÂNG CẤP BẢN LUXURY)
+       ========================================= */
+    .vision-section {
+        position: relative;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        border: 15px solid var(--bg-dark); /* Khung viền đen tạo chiều sâu */
+    }
+
+    .vision-bg {
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: url('https://images.unsplash.com/photo-1615280541144-8d9e261f2fbc?q=80&w=2000') center/cover no-repeat;
+        filter: brightness(0.35) contrast(1.1);
+        z-index: 1;
+        transform: scale(1.05);
+        animation: slowZoom 25s infinite alternate ease-in-out;
+    }
+
+    /* Lớp phủ gradient để text nổi bật hơn */
+    .overlay-gradient {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.85) 100%);
+        z-index: 2;
+    }
+
+    /* Chữ chạy dọc hai bên lề */
+    .side-text {
+        position: absolute;
+        top: 50%;
+        z-index: 3;
+        font-family: var(--sans);
+        font-size: 10px;
+        letter-spacing: 6px;
+        color: rgba(255,255,255,0.3);
+        writing-mode: vertical-rl;
+        text-transform: uppercase;
+    }
+    .left-side { 
+        left: 30px; 
+        transform: translateY(-50%) rotate(180deg); 
+    }
+    .right-side { 
+        right: 30px; 
+        transform: translateY(-50%);
+    }
+
+    .vision-content {
+        position: relative;
+        z-index: 3;
+        text-align: center;
+        width: 100%;
+        padding: 0 20px;
+        margin-top: -50px;
+    }
+
+    .subtitle-top {
+        font-family: var(--sans);
+        font-size: 10px;
+        letter-spacing: 8px;
+        color: var(--gold);
+        text-transform: uppercase;
+        margin-bottom: 30px;
+    }
+
+    .vision-content h2 {
+        font-family: var(--serif);
+        font-size: clamp(50px, 9vw, 110px);
+        font-weight: 300;
+        line-height: 0.95;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        letter-spacing: 2px;
+    }
+
+    .gold-italic {
+        color: var(--gold);
+        font-style: italic;
+        font-size: 1.1em;
+        display: block; /* Đẩy xuống dòng */
+    }
+
+    /* Đã đồng bộ font chữ đoạn P */
+    .vision-desc {
+        max-width: 550px;
+        margin: 0 auto;
+        border-top: 1px solid rgba(212, 175, 55, 0.3);
+        padding-top: 30px;
+    }
+
+    .vision-desc p {
+        font-family: var(--sans); /* Đồng bộ với trang chủ/sản phẩm */
+        font-size: 13px;
+        font-weight: 300;
+        line-height: 2.2;
+        color: #d1d1d1;
+        letter-spacing: 1px;
+    }
+
+    /* Hiệu ứng cuộn chuột */
+    .scroll-indicator {
+        position: absolute;
+        bottom: 40px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 3;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .scroll-indicator span {
+        font-family: var(--sans);
+        font-size: 9px;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        color: #777;
+    }
+
+    .scroll-indicator .line {
+        width: 1px;
+        height: 50px;
+        background: linear-gradient(to bottom, var(--gold), transparent);
+        animation: scrollLine 2s infinite cubic-bezier(0.6, 0.05, 0.4, 1);
+    }
+
+    @keyframes scrollLine {
+        0% { transform: translateY(-15px); opacity: 0; }
+        50% { opacity: 1; }
+        100% { transform: translateY(15px); opacity: 0; }
+    }
+    /* =========================================
+       SECTION 2: OLFACTORY ART (LUXURY 2)
+       ========================================= */
+    .art-section {
+        padding: 150px 0;
+        background-color: var(--bg-lighter);
+    }
+
+    .art-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 100px;
+        align-items: center;
+    }
+
+    .art-text h3 {
+        font-family: var(--serif);
+        font-size: 50px;
+        font-weight: 300;
+        margin-bottom: 40px;
+        line-height: 1.2;
+    }
+
+    .art-text p {
+        font-size: 14px;
+        font-weight: 200;
+        line-height: 2.2;
+        color: var(--text-muted);
+        text-align: justify;
+        margin-bottom: 30px;
+    }
+
+    .art-image {
+        position: relative;
+    }
+
+    .art-image img {
+        width: 100%;
+        height: auto;
+        border-radius: 2px;
+        filter: contrast(1.1);
+    }
+
+    .art-image::before {
+        content: '';
+        position: absolute;
+        top: -30px; left: -30px;
+        width: 50%; height: 50%;
+        border-top: 1px solid var(--gold);
+        border-left: 1px solid var(--gold);
+        opacity: 0.5;
+    }
+
+    /* =========================================
+       SECTION 3: INGREDIENTS (Thành phần)
+       ========================================= */
+    .ingredients-section {
+        padding: 180px 0;
+        text-align: center;
+    }
+
+    .section-header {
+        margin-bottom: 100px;
+    }
+
+    .section-header h2 {
+        font-family: var(--serif);
+        font-size: 45px;
+        font-weight: 300;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        margin-bottom: 30px;
+    }
+
+    .section-header p {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 2;
+        color: var(--text-muted);
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .ingredient-gallery {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+
+    .ing-item {
+        position: relative;
+        overflow: hidden;
+        aspect-ratio: 3/4; /* Khung hình dọc sang trọng hơn vuông */
+        cursor: pointer;
+    }
+
+    .ing-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: grayscale(0.5) brightness(0.7);
+        transition: 0.8s ease;
+    }
+
+    .ing-item:hover img {
+        filter: grayscale(0) brightness(1);
+        transform: scale(1.05);
+    }
+
+    .ing-title {
+        position: absolute;
+        bottom: 30px;
+        left: 0;
+        width: 100%;
+        font-family: var(--serif);
+        font-size: 22px;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #fff;
+        z-index: 2;
+    }
+
+    /* =========================================
+       SECTION 4: EARTH COMMITMENT (Cam kết)
+       ========================================= */
+    .commitment-section {
+        padding: 180px 0;
+        background-color: var(--bg-lighter);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Watermark chiếc lá mờ ảo phía sau */
+    .leaf-watermark {
+        position: absolute;
+        right: -10%;
+        top: 10%;
+        width: 60%;
+        opacity: 0.03;
+        pointer-events: none;
+    }
+
+    .commit-grid {
+        display: grid;
+        grid-template-columns: 0.8fr 1.2fr;
+        gap: 100px;
+        position: relative;
+        z-index: 2;
+    }
+
+    .commit-title h2 {
+        font-family: var(--serif);
+        font-size: 60px;
+        font-weight: 300;
+        line-height: 1.1;
+        color: var(--gold);
+        position: sticky;
+        top: 150px;
+    }
+
+    .commit-list {
+        display: flex;
+        flex-direction: column;
+        gap: 80px;
+    }
+
+    .commit-item {
+        display: flex;
+        gap: 40px;
+        align-items: flex-start;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        padding-bottom: 40px;
+    }
+
+    .commit-number {
+        font-family: var(--serif);
+        font-size: 40px;
+        font-style: italic;
+        color: var(--gold);
+        line-height: 1;
+        min-width: 60px;
+    }
+
+    .commit-text h4 {
+        font-family: var(--serif);
+        font-size: 26px;
+        font-weight: 400;
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .commit-text p {
+        font-size: 14px;
+        font-weight: 300;
+        line-height: 2.2;
+        color: var(--text-muted);
+    }
+
+    /* --- ANIMATION CLASS --- */
+    .fade-up {
+        opacity: 0;
+        transform: translateY(40px);
+        transition: 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+    }
+    .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @media (max-width: 992px) {
+        .art-grid, .commit-grid { grid-template-columns: 1fr; gap: 60px; }
+        .ingredient-gallery { grid-template-columns: repeat(2, 1fr); }
+        .commit-title h2 { position: relative; top: 0; }
+    }
+    @media (max-width: 576px) {
+        .ingredient-gallery { grid-template-columns: 1fr; }
+        .commit-item { flex-direction: column; gap: 20px; }
+    }
+    /* Font tiêu đề: Sang trọng, hoài cổ */
+    h2, h3, h4, .ing-title {
+        font-family: var(--serif) !important;
+    }
+
+    /* Font nội dung: Hiện đại, sạch sẽ (Đồng bộ với Trang Chủ/SP) */
+    p, .side-text, .subtitle-top, .scroll-indicator span, .commit-number {
+        font-family: var(--sans) !important;
+        font-weight: 300; /* Độ mảnh tạo cảm giác cao cấp */
+        letter-spacing: 0.5px;
+        line-height: 2; /* Khoảng cách dòng rộng giúp mắt dễ đọc */
+    }
+
+    /* Section 2: Căn chỉnh lại đoạn văn */
+    .art-text p {
+        font-size: 14px;
+        color: var(--text-muted);
+        text-align: justify;
+        margin-bottom: 25px;
+    }
+
+    /* Section 3: Chữ miêu tả thành phần */
+    .section-header p {
+        font-size: 13px;
+        max-width: 800px;
+        margin: 0 auto;
+        color: #aaa;
+    }
+
+    /* Section 4: Lời cam kết */
+    .commit-text p {
+        font-size: 13px;
+        color: #999;
+        max-width: 450px;
+    }
+
+    /* Chỉnh lại số thứ tự cho hiện đại */
+    .commit-number {
+        font-size: 32px;
+        font-weight: 200;
+        opacity: 0.5;
+    }

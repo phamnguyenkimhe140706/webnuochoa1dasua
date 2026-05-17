@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfume| Đăng Ký</title>
+     <link rel="stylesheet" href="../css/csschung.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet">
+</head>   
+    <body class="page-child">
+     <div id="header-placeholder"></div>
+    <div class="reg-section">
+    <div class="reg-container">
+        <!-- FORM ĐĂNG KÝ -->
+        <form id="registrationForm" class="luxury-form">
+            <div class="reg-header">
+                <h2>DHV Perfume<span></span></h2>
+                <p>Đăng ký thành viên</p>
+            </div>
+
+            <div class="input-group">
+                <input type="text" id="fullname" required autocomplete="off">
+                <label>HỌ VÀ TÊN</label>
+                <span class="line"></span>
+            </div>
+            
+            <div class="input-group">
+                <input type="email" id="email" required autocomplete="off">
+                <label>EMAIL / TÊN ĐĂNG NHẬP</label>
+                <span class="line"></span>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" required autocomplete="new-password">
+                <label>MẬT KHẨU</label>
+                <i class="toggle-password" onclick="togglePass('password')">👁</i>
+                <span class="line"></span>
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="confirm-password" required autocomplete="new-password">
+                <label>XÁC NHẬN MẬT KHẨU</label>
+                <i class="toggle-password" onclick="togglePass('confirm-password')">👁</i>
+                <span class="line"></span>
+                <span class="error-msg" id="passError"></span>
+            </div>
+            
+            <!-- Nút Đăng ký màu trắng, hover sang Gold -->
+            <button type="submit" class="btn-luxury">ĐĂNG KÝ NGAY</button>
+            
+            <!-- Dòng chuyển trang nhỏ xíu, tinh tế -->
+            <p class="switch-page">Đã có tài khoản? <a href="dangnhap.html">Đăng nhập ngay</a></p>
+        </form>
+
+        <!-- BOX KẾT QUẢ -->
+        <div id="result-container" class="success-box" style="display: none;">
+            <div class="check-icon-wrapper">
+                <svg class="check-svg" width="80" height="80" viewBox="0 0 100 100" fill="none">
+                    <circle cx="50" cy="50" r="45" stroke="#d4af37" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M32 52 L45 65 L68 37" stroke="#d4af37" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+            <h3 class="success-title">ĐĂNG KÝ THÀNH CÔNG</h3>
+            <p class="welcome-text">Chào mừng quý khách đến với DHV Perfume</p>
+            
+            <h2 id="display-name" class="user-name">HỆ</h2>
+            
+            <div class="info-details" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.05); padding: 20px 25px; border-radius: 4px; text-align: left; margin-bottom: 30px; font-family: 'Montserrat', sans-serif !important; width: 100%; box-sizing: border-box; display: block;">
+                <p style="display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 12px; color: #888; line-height: 1.5;"><span style="letter-spacing: 1px;">TÀI KHOẢN:</span> <strong style="color: #d4af37; font-weight: 500;" id="res-username"></strong></p>
+                <p style="display: flex; justify-content: space-between; font-size: 12px; color: #888; line-height: 1.5;"><span style="letter-spacing: 1px;">EMAIL:</span> <strong style="color: #fff; font-weight: 400;" id="res-email"></strong></p>
+            </div>
+
+            <button onclick="window.location.href='dangnhap.html'" class="btn-outline">ĐĂNG NHẬP NGAY</button>
+        </div>
+    </div>
+</div>
+<script>
+function togglePass(id) {
+    const input = document.getElementById(id);
+    input.type = input.type === "password" ? "text" : "password";
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById('registrationForm');
+    
+    // Trình hiển thị Toast cảnh báo Luxury
+    function showToast(message, isSuccess = true) {
+        const existing = document.getElementById('regToast');
+        if (existing) existing.remove();
+
+        const toast = document.createElement('div');
+        toast.id = 'regToast';
+        toast.style.cssText = `
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: rgba(0, 0, 0, 0.95);
+            color: #fff;
+            border: 1px solid ${isSuccess ? '#d4af37' : '#ff4d4d'};
+            padding: 15px 25px;
+            font-family: 'Montserrat', sans-serif !important;
+            font-size: 12px;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            z-index: 100000;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        `;
+
+        const icon = isSuccess ? 
+            `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d4af37" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>` : 
+            `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#ff4d4d" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>`;
+
+        toast.innerHTML = `${icon} <span style="line-height: 1.4;">${message}</span>`;
+        document.body.appendChild(toast);
+
+        // Slide & Fade in
+        setTimeout(() => {
+            toast.style.opacity = '1';
+            toast.style.transform = 'translateY(0)';
+        }, 50);
+
+        // Slide & Fade out
+        setTimeout(() => {
+            toast.style.opacity = '0';
+            toast.style.transform = 'translateY(20px)';
+            setTimeout(() => toast.remove(), 400);
+        }, 4000);
+    }
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const name = document.getElementById('fullname').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const pass = document.getElementById('password').value;
+        const confirmPass = document.getElementById('confirm-password').value;
+
+        // 1. Ràng buộc Họ và tên: Hỗ trợ tất cả tiếng Việt Unicode có dấu, từ 2-50 ký tự
+        if (name.length < 2 || name.length > 50) {
+            showToast('Họ và tên không hợp lệ. Vui lòng nhập từ 2-50 ký tự.', false);
+            return;
+        }
+
+        // 2. Ràng buộc Email
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            showToast('Địa chỉ email không đúng định dạng. Vui lòng kiểm tra lại.', false);
+            return;
+        }
+
+        // 3. Ràng buộc Mật khẩu: Tối thiểu 6 ký tự, gồm cả chữ và số (cho phép cả ký tự đặc biệt) để tăng bảo mật
+        const passRegex = /^(?=.*[A-Za-z])(?=.*\d).{6,}$/;
+        if (!passRegex.test(pass)) {
+            showToast('Mật khẩu phải chứa ít nhất 6 ký tự, bao gồm cả chữ cái và số để đảm bảo an toàn.', false);
+            return;
+        }
+
+        // 4. Mật khẩu trùng khớp
+        if (pass !== confirmPass) {
+            showToast('Mật khẩu xác nhận không khớp. Vui lòng kiểm tra lại.', false);
+            return;
+        }
+
+        // 5. Kiểm tra email đã được đăng ký trước đó chưa trong database localStorage
+        let registeredUsers = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+        if (registeredUsers.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+            showToast('Email này đã được sử dụng để đăng ký tài khoản. Vui lòng chọn Email khác!', false);
+            return;
+        }
+
+        // 6. Lưu tài khoản mới vào localStorage
+        registeredUsers.push({ fullName: name, email: email, password: pass });
+        localStorage.setItem('registeredUsers', JSON.stringify(registeredUsers));
+
+        // DOM Manipulation chuyển box kết quả thành công
+        form.style.display = "none";
+        const resBox = document.getElementById('result-container');
+        
+        document.getElementById('display-name').innerText = name.toUpperCase();
+        document.getElementById('res-username').innerText = email.split('@')[0];
+        document.getElementById('res-email').innerText = email;
+
+        resBox.style.display = "block";
+        showToast('Tài khoản đã được khởi tạo thành công!', true);
+    });
+});
+</script>
+<script src="../javascript/cart.js"></script>
+ <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+</body>
+</html>

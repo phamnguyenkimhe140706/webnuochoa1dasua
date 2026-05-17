@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DHV Perfume|BỘ SƯU TẬP</title>
+     <link rel="stylesheet" href="../css/csschung.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet">
+    <body class="page-child">
+     <div id="header-placeholder"></div>
+     <section class="luxury-intro">
+    <div class="intro-wrapper">
+        <div class="intro-left">
+            <span class="since-tag">EST. 2026</span>
+            <h2 class="title-lg">LUXURY <br> <span>DVH</span></h2>
+        </div>
+        
+        <div class="intro-right">
+            <div class="divider-gold"></div>
+            <p class="quote-text">
+                "Nước hoa không chỉ là mùi hương, đó là ký ức, là linh hồn được đóng chai."
+            </p>
+            <p class="main-desc">
+                Chào mừng bạn đến với <strong> Bộ sưu tập của DHV Perfume </strong>. Mỗi chai nước hoa trong bộ sưu tập này là một tác phẩm nghệ thuật độc bản, được chưng cất từ những nguyên liệu quý hiếm nhất từ Grasse đến Milan. Chúng tôi không bán hương thơm, chúng tôi bán sự định danh cho đẳng cấp của bạn.
+            </p>
+            <a href="#explore" class="explore-link">KHÁM PHÁ CÂU CHUYỆN —</a>
+        </div>
+    </div>
+    
+    <!-- Đốm sáng mờ ảo phía sau để tạo chiều sâu -->
+    <div class="blur-glow"></div>
+</section>
+     <section class="gallery-section">
+    <h1 class="gallery-title">BỘ SƯU TẬP</h1>
+
+    <!-- Khối 3 ảnh đặc biệt phía trên -->
+    <div class="highlight-container">
+        <div class="highlight-item leaf-left">
+            <img src="../images/sp1.jpg" alt="Highlight 1">
+        </div>
+        <div class="highlight-item oval-center">
+            <img src="../images/sp2.jpg" alt="Highlight 2">
+        </div>
+        <div class="highlight-item leaf-right">
+            <img src="../images/sp3.jpg" alt="Highlight 3">
+        </div>
+    </div>
+
+    <!-- Thanh lọc (Filter Bar) -->
+    <div class="gallery-filter">
+        <button class="filter-btn active">ALL</button>
+        <button class="filter-btn">GALLERY ITEM</button>
+    </div>
+
+    <!-- Lưới ảnh phía dưới -->
+    <div class="standard-grid">
+        <div class="grid-item"><img src="../images/sp4.jpg" alt="Scent 1"></div>
+        <div class="grid-item"><img src="../images/sp5.jpg" alt="Scent 2"></div>
+        <div class="grid-item"><img src="../images/sp6.jpg" alt="Scent 3"></div>
+        <div class="grid-item"><img src="../images/sp7.jpg" alt="Scent 4"></div>
+        <div class="grid-item"><img src="../images/sp8.jpg" alt="Scent 5"></div>
+        <div class="grid-item"><img src="../images/sp9.jpg" alt="Scent 6"></div>
+    </div>
+</section>
+<section class="sensory-story">
+    <div class="story-container">
+        <!-- Bên trái: Hình ảnh nghệ thuật có khung vòm nhẹ -->
+        <div class="story-image">
+            <div class="image-wrapper">
+                <img src="../images/bosuutap.jpg" alt="Scent Story">
+                <div class="floating-badge">Pure Essence</div>
+            </div>
+        </div>
+
+        <!-- Bên phải: Nội dung mô tả sâu -->
+        <div class="story-content">
+            <span class="chapter-num">Chapter III</span>
+            <h2 class="story-title">Nốt Hương <br> Của Sự Tự Do</h2>
+            <div class="story-divider"></div>
+            <p class="story-text">
+                Mỗi chai nước hoa trong bộ sưu tập này không chỉ là sự kết hợp của các tinh dầu, mà là một hành trình tìm về bản ngã. Chúng tôi sử dụng phương pháp chưng cất truyền thống để giữ trọn vẹn linh hồn của từng cánh hoa hồng xứ Grasse.
+            </p>
+            <p class="story-sub-text">
+                Đó là lý do vì sao khi hương thơm chạm vào làn da, bạn sẽ cảm nhận được hơi thở của thiên nhiên và sự tĩnh lặng của tâm hồn.
+            </p>
+            <div class="signature">Phạm Nguyễn Kim Hệ — Creative Director</div>
+        </div>
+    </div>
+</section>
+<script>
+    const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.style.opacity = "1";
+            entry.target.style.transform = "translateY(0)";
+        }
+    });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.highlight-item, .grid-item').forEach((item) => {
+    item.style.opacity = "0";
+    item.style.transform = "translateY(50px)";
+    item.style.transition = "all 0.8s ease-out";
+    observer.observe(item);
+});
+</script>
+ <script src="../javascript/cart.js"></script>
+ <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+</body>
+</html>
+    

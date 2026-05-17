@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHV PERFUME | Hệ thống quản trị Admin</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/csschung.css">
+    <style>
+        :root {
+            --main-gold: #d4af37;
+            --bg-black: #050505;
+            --card-black: #111;
+            --border: #222;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-black);
+            color: #fff;
+            padding-top: 180px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Passcode Lock CSS */
+        .lock-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 999999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .lock-card {
+            background: rgba(10, 10, 10, 0.95);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 50px 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border-radius: 6px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+        }
+
+        .lock-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .lock-card p {
+            font-size: 12px;
+            color: #777;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .lock-input {
+            width: 100%;
+            padding: 15px;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            text-align: center;
+            font-size: 16px;
+            letter-spacing: 4px;
+            outline: none;
+            margin-bottom: 25px;
+            border-radius: 3px;
+        }
+
+        .lock-input:focus {
+            border-color: var(--main-gold);
+        }
+
+        .btn-unlock {
+            width: 100%;
+            padding: 16px;
+            background: var(--main-gold);
+            color: #000;
+            border: none;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-unlock:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Admin Page Structure */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 40px;
+        }
+
+        .admin-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            letter-spacing: 1px;
+        }
+
+        .admin-header h1 span {
+            color: var(--main-gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            margin-top: 5px;
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 20px;
+        }
+
+        .admin-nav-item {
+            padding: 12px 25px;
+            background: #111;
+            border: 1px solid #222;
+            color: #ccc;
+            cursor: pointer;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .admin-nav-item.active,
+        .admin-nav-item:hover {
+            border-color: var(--main-gold);
+            color: var(--main-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        /* Statistics Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: rgba(20, 20, 20, 0.6);
+            border: 1px solid var(--border);
+            padding: 30px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .stat-info h3 {
+            font-size: 11px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .stat-info .value {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .stat-icon {
+            font-size: 36px;
+            color: var(--main-gold);
+            opacity: 0.8;
+        }
+
+        /* Tab Content Panel */
+        .tab-panel {
+            display: none;
+            background: rgba(15, 15, 15, 0.6);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 6px;
+            margin-bottom: 80px;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-panel.active {
+            display: block;
+        }
+
+        .panel-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #222;
+            padding-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Table CSS */
+        .admin-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        .admin-table th {
+            border-bottom: 2px solid #222;
+            padding: 15px 20px;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 500;
+        }
+
+        .admin-table td {
+            padding: 20px;
+            border-bottom: 1px solid #1a1a1a;
+            color: #ccc;
+            vertical-align: middle;
+        }
+
+        .admin-table tr:hover td {
+            background: rgba(255, 255, 255, 0.01);
+        }
+
+        .status-select {
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 6px 12px;
+            outline: none;
+            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 2px;
+        }
+
+        .status-select:focus {
+            border-color: var(--main-gold);
+        }
+
+        .btn-action {
+            background: transparent;
+            border: 1px solid #ff4d4d;
+            color: #ff4d4d;
+            padding: 6px 12px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-action:hover {
+            background: #ff4d4d;
+            color: #fff;
+        }
+
+        .btn-action.edit {
+            border-color: var(--main-gold);
+            color: var(--main-gold);
+            margin-right: 5px;
+        }
+
+        .btn-action.edit:hover {
+            background: var(--main-gold);
+            color: #000;
+        }
+
+        /* Forms in Admin Dashboard */
+        .admin-form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-size: 10px;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            background: #111;
+            border: 1px solid #222;
+            padding: 15px;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            outline: none;
+            border-radius: 3px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--main-gold);
+        }
+
+        .btn-submit-form {
+            padding: 15px 35px;
+            background: var(--main-gold);
+            color: #000;
+            border: none;
+            font-weight: bold;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-submit-form:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .prod-img-preview {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border: 1px solid #222;
+            background: #000;
+        }
+
+        @media (max-width: 992px) {
+            body {
+                padding-top: 120px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .admin-form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Khóa mật mã sang trọng -->
+    <div id="lockScreen" class="lock-overlay">
+        <div class="lock-card">
+            <h2>DHV PERFUME</h2>
+            <p>Hệ thống bảo mật quản trị viên</p>
+            <input type="password" id="passcodeInput" class="lock-input" placeholder="••••••••"
+                autocomplete="new-password">
+            <button class="btn-unlock" onclick="verifyUnlock()">MỞ KHÓA HỆ THỐNG</button>
+        </div>
+    </div>
+
+    <div id="header-placeholder"></div>
+
+    <div class="container" id="adminContainer" style="display: none;">
+        <div class="admin-header">
+            <h1>DHV PERFUME <span>Quản lý cửa hàng </span></h1>
+            <div class="admin-nav">
+                <button class="admin-nav-item active" onclick="switchTab('dashboard')">Tổng quan</button>
+                <button class="admin-nav-item" onclick="switchTab('orders')">Đơn hàng</button>
+                <button class="admin-nav-item" onclick="switchTab('products')">Sản phẩm</button>
+            </div>
+        </div>
+
+        <!-- HỆ THỐNG THẺ CHỈ SỐ -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Doanh thu tổng</h3>
+                    <div class="value" id="stat-revenue">0 ₫</div>
+                </div>
+                <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Tổng Đơn hàng</h3>
+                    <div class="value" id="stat-orders">0</div>
+                </div>
+                <div class="stat-icon"><i class="fa-solid fa-truck-ramp-box"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-info">
+                    <h3>Thành viên</h3>
+                    <div class="value" id="stat-users">0</div>
+                </div>
+                <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+            </div>
+        </div>
+
+        <!-- TABS 1: TỔNG QUAN -->
+        <div id="tab-dashboard" class="tab-panel active">
+            <div class="panel-title">Hoạt động mới nhất</div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã Đơn</th>
+                            <th>Khách Hàng</th>
+                            <th>Thời Gian</th>
+                            <th>Thành Tiền</th>
+                            <th>Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-latest-orders">
+                        <!-- JS render đơn hàng gần nhất -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TABS 2: QUẢN LÝ ĐƠN HÀNG -->
+        <div id="tab-orders" class="tab-panel">
+            <div class="panel-title">Danh sách đơn đặt hàng từ khách hàng</div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Mã Đơn</th>
+                            <th>Khách Hàng</th>
+                            <th>Liên Hệ & Địa Chỉ</th>
+                            <th>Chi Tiết Sản Phẩm</th>
+                            <th>Tổng Tiền</th>
+                            <th>Cập Nhật Trạng Thái</th>
+                            <th>Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-list">
+                        <!-- JS render toàn bộ đơn hàng -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TABS 3: QUẢN LÝ SẢN PHẨM -->
+        <div id="tab-products" class="tab-panel">
+            <div class="panel-title">Thêm sản phẩm mới</div>
+            <div
+                style="background: rgba(255,255,255,0.01); border: 1px solid #1a1a1a; padding: 30px; border-radius: 4px; margin-bottom: 50px;">
+                <div class="admin-form-grid">
+                    <div class="form-group">
+                        <label>Tên nước hoa</label>
+                        <input type="text" id="new-prod-name" placeholder="Ví dụ: Midnight Jasmine">
+                    </div>
+                    <div class="form-group">
+                        <label>Giá tiền (VNĐ)</label>
+                        <input type="number" id="new-prod-price" placeholder="Ví dụ: 3850000">
+                    </div>
+                    <div class="form-group">
+                        <label>Phân loại (Category)</label>
+                        <input type="text" id="new-prod-cat" placeholder="Ví dụ: Floral, Woody, Fresh...">
+                    </div>
+                    <div class="form-group">
+                        <label>Nhóm hương (Scent Filter)</label>
+                        <select id="new-prod-scent">
+                            <option value="floral">Floral (Hoa cỏ)</option>
+                            <option value="woody">Woody (Gỗ trầm)</option>
+                            <option value="fresh">Fresh (Tươi mát)</option>
+                            <option value="oriental">Oriental (Phương Đông)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Giới tính</label>
+                        <select id="new-prod-gender">
+                            <option value="nữ">Nữ</option>
+                            <option value="nam">Nam</option>
+                            <option value="unisex">Unisex</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ảnh hiển thị (Đường dẫn cục bộ hoặc URL)</label>
+                        <input type="text" id="new-prod-img" value="../images/sp1.jpg">
+                    </div>
+                    <div class="form-group" style="grid-column: 1 / -1;">
+                        <label>Mô tả chi tiết 200 chữ</label>
+                        <textarea id="new-prod-desc" rows="4"
+                            placeholder="Nhập câu chuyện và cấu trúc tầng hương..."></textarea>
+                    </div>
+                </div>
+                <button class="btn-submit-form" onclick="addNewProduct()">LƯU SẢN PHẨM MỚI</button>
+            </div>
+
+            <div class="panel-title">Sản phẩm đang kinh doanh</div>
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Ảnh</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá tiền</th>
+                            <th>Phân loại</th>
+                            <th>Giới tính</th>
+                            <th>Lưu hương</th>
+                            <th>Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-list">
+                        <!-- JS render sản phẩm -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer-placeholder"></div>
+
+    <script>
+        // Trình mở khóa hệ thống quản trị
+        function verifyUnlock() {
+            const input = document.getElementById('passcodeInput').value;
+            if (input.toLowerCase() === 'admin') {
+                document.getElementById('lockScreen').style.display = 'none';
+                document.getElementById('adminContainer').style.display = 'block';
+                initializeAdminData();
+            } else {
+                alert('Mật mã không đúng! Quý khách vui lòng kiểm tra lại.');
+            }
+        }
+
+        // Cho phép ấn Enter để mở khóa
+        document.getElementById('passcodeInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') verifyUnlock();
+        });
+
+        // Chuyển đổi giữa các tab
+        function switchTab(tabId) {
+            const tabs = document.querySelectorAll('.tab-panel');
+            tabs.forEach(t => t.classList.remove('active'));
+            document.getElementById('tab-' + tabId).classList.add('active');
+
+            const navItems = document.querySelectorAll('.admin-nav-item');
+            navItems.forEach(n => n.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // KHỞI TẠO VÀ LOAD TOÀN BỘ CƠ SỞ DỮ LIỆU LOCALSTORAGE
+        function initializeAdminData() {
+            // 1. Đồng bộ thống kê
+            updateStats();
+
+            // 2. Render tab Tổng quan
+            renderLatestOrders();
+
+            // 3. Render tab Đơn hàng
+            renderOrdersManagement();
+
+            // 4. Render tab Sản phẩm
+            renderProductsManagement();
+        }
+
+        function updateStats() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+
+            // Tính doanh thu từ các đơn đã "Đã hoàn thành" hoặc "Đang giao hàng"
+            const revenue = orders
+                .filter(o => o.status === 'Đã hoàn thành' || o.status === 'Đang giao hàng')
+                .reduce((acc, o) => acc + o.total, 0);
+
+            document.getElementById('stat-revenue').innerText = revenue.toLocaleString('vi-VN') + " ₫";
+            document.getElementById('stat-orders').innerText = orders.length;
+            document.getElementById('stat-users').innerText = users.length;
+        }
+
+        function renderLatestOrders() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const tbody = document.getElementById('dashboard-latest-orders');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:30px; color:#666;">Chưa có hoạt động mua hàng nào diễn ra.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.slice(-5).reverse().map(o => `
+            <tr>
+                <td style="color:var(--main-gold); font-weight:500;">${o.orderId}</td>
+                <td>${o.customerName}</td>
+                <td>${o.date}</td>
+                <td style="font-weight:600;">${o.total.toLocaleString('vi-VN')} ₫</td>
+                <td><span class="order-status-badge ${o.status === 'Đã hoàn thành' ? 'completed' : o.status === 'Đang giao hàng' ? 'shipping' : ''}">${o.status}</span></td>
+            </tr>
+        `).join('');
+        }
+
+        function renderOrdersManagement() {
+            const orders = JSON.parse(localStorage.getItem('orders')) || [];
+            const tbody = document.getElementById('orders-list');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:30px; color:#666;">Chưa có đơn đặt hàng nào.</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = orders.map((o, index) => {
+                const itemsList = o.items.map(i => `- ${i.name.toUpperCase()} (x${i.quantity}) [${i.size}]`).join('<br>');
+
+                return `
+                <tr>
+                    <td style="color:var(--main-gold); font-weight:500;">${o.orderId}</td>
+                    <td><strong>${o.customerName}</strong></td>
+                    <td style="line-height:1.5; color:#aaa;">SĐT: ${o.customerPhone}<br>ĐC: ${o.customerAddress}</td>
+                    <td style="line-height:1.4; color:#d4af37;">${itemsList}</td>
+                    <td style="font-weight:600; font-size:13px; color:#fff;">${o.total.toLocaleString('vi-VN')} ₫</td>
+                    <td>
+                        <select class="status-select" onchange="updateOrderStatus(${index}, this.value)">
+                            <option value="Đang xử lý" ${o.status === 'Đang xử lý' ? 'selected' : ''}>Đang xử lý</option>
+                            <option value="Đang giao hàng" ${o.status === 'Đang giao hàng' ? 'selected' : ''}>Đang giao hàng</option>
+                            <option value="Đã hoàn thành" ${o.status === 'Đã hoàn thành' ? 'selected' : ''}>Đã hoàn thành</option>
+                        </select>
+                    </td>
+                    <td>
+                        <button class="btn-action" onclick="deleteOrder(${index})">Xóa</button>
+                    </td>
+                </tr>
+            `;
+            }).reverse().join('');
+        }
+
+        function updateOrderStatus(index, newStatus) {
+            let orders = JSON.parse(localStorage.getItem('orders')) || [];
+            // Đảo ngược vị trí để đúng với thứ tự render thực tế (do chúng ta reversed ở trên)
+            const realIndex = orders.length - 1 - index;
+            orders[realIndex].status = newStatus;
+            localStorage.setItem('orders', JSON.stringify(orders));
+            updateStats();
+            renderLatestOrders();
+            renderOrdersManagement();
+        }
+
+        function deleteOrder(index) {
+            if (confirm('Quý khách có chắc chắn muốn xóa hóa đơn này vĩnh viễn khỏi hệ thống không?')) {
+                let orders = JSON.parse(localStorage.getItem('orders')) || [];
+                const realIndex = orders.length - 1 - index;
+                orders.splice(realIndex, 1);
+                localStorage.setItem('orders', JSON.stringify(orders));
+                initializeAdminData();
+            }
+        }
+
+        // QUẢN LÝ SẢN PHẨM DƯỚI LOCALSTORAGE
+        function getProducts() {
+            // Danh sách gốc mặc định
+            const defaultPerfumes = [
+                { id: 1, name: "Midnight Jasmine", price: 3850000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/sp2.jpg", time: "8 - 10 giờ" },
+                { id: 2, name: "Oud Immortel", price: 5200000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/sp1.jpg", time: "10 - 12 giờ" },
+                { id: 3, name: "Azure Coast", price: 3200000, cat: "Fresh", scent: "fresh", gender: "unisex", img: "../images/sp3.jpg", time: "6 - 8 giờ" },
+                { id: 4, name: "Rose Splendide", price: 4100000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/sp7.jpg", time: "7 - 9 giờ" },
+                { id: 5, name: "Velvet Tobacco", price: 4850000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/sp4.jpg", time: "9 - 11 giờ" },
+                { id: 6, name: "Golden Amber", price: 6500000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/sp5.jpg", time: "10 - 14 giờ" },
+                { id: 7, name: "Citrus Bloom", price: 2900000, cat: "Fresh", scent: "fresh", gender: "nữ", img: "../images/sp6.jpg", time: "5 - 7 giờ" },
+                { id: 8, name: "Noir Santal", price: 4400000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/sp12.jpg", time: "8 - 10 giờ" },
+                { id: 9, name: "White Musk", price: 3100000, cat: "Classic", scent: "floral", gender: "unisex", img: "../images/sp8.jpg", time: "6 - 8 giờ" },
+                { id: 10, name: "Iris Noble", price: 7200000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/sp9.jpg", time: "8 - 11 giờ" },
+                { id: 11, name: "Spiced Saffron", price: 5800000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/sp10.webp", time: "9 - 12 giờ" },
+                { id: 12, name: "Morning Dew", price: 2750000, cat: "Fresh", scent: "fresh", gender: "nữ", img: "../images/sp11.jpg", time: "4 - 6 giờ" },
+                { id: 13, name: " L'orchidée Noire", price: 4500000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/tc6.jpg", time: "10 - 12 giờ" },
+                { id: 14, name: "Royal Oud Extreme", price: 5200000, cat: "Woody", scent: "woody", gender: "nam", img: "../images/tc10.jpg", time: "12+ giờ" },
+                { id: 15, name: " Velvet Rose", price: 4100000, cat: "Floral", scent: "floral", gender: "nữ", img: "../images/tc11.jpg", time: "8 - 10 giờ" },
+                { id: 16, name: "Amber Gold", price: 4900000, cat: "Oriental", scent: "oriental", gender: "unisex", img: "../images/tc12.jpg", time: "9 - 11 giờ" },
+                { id: 17, name: "Fresh Ocean Breeze", price: 3200000, cat: "Fresh", scent: "fresh", gender: "unisex", img: "../images/tc13.jpg", time: "6 - 8 giờ" },
+                { id: 18, name: "Imperial Patchouli", price: 4600000, cat: "Woody", scent: "woody", gender: "unisex", img: "../images/sp18.jpg", time: "8 - 12 giờ" }
+            ];
+
+            let list = JSON.parse(localStorage.getItem('products'));
+            if (!list || list.length === 0) {
+                list = defaultPerfumes;
+                localStorage.setItem('products', JSON.stringify(defaultPerfumes));
+            } else {
+                let needsUpdate = false;
+                defaultPerfumes.forEach(defaultItem => {
+                    if (!list.some(p => p.id === defaultItem.id)) {
+                        list.push(defaultItem);
+                        needsUpdate = true;
+                    }
+                });
+                list = list.map(item => {
+                    const defaultItem = defaultPerfumes.find(d => d.id === item.id);
+                    if (defaultItem) {
+                        if (item.img !== defaultItem.img) {
+                            item.img = defaultItem.img;
+                            needsUpdate = true;
+                        }
+                        if (item.price !== defaultItem.price) {
+                            item.price = defaultItem.price;
+                            needsUpdate = true;
+                        }
+                        if (item.name !== defaultItem.name) {
+                            item.name = defaultItem.name;
+                            needsUpdate = true;
+                        }
+                        if (item.cat !== defaultItem.cat) {
+                            item.cat = defaultItem.cat;
+                            needsUpdate = true;
+                        }
+                        if (item.scent !== defaultItem.scent) {
+                            item.scent = defaultItem.scent;
+                            needsUpdate = true;
+                        }
+                        if (item.gender !== defaultItem.gender) {
+                            item.gender = defaultItem.gender;
+                            needsUpdate = true;
+                        }
+                        if (item.time !== defaultItem.time) {
+                            item.time = defaultItem.time;
+                            needsUpdate = true;
+                        }
+                    }
+                    return item;
+                });
+                if (needsUpdate) {
+                    localStorage.setItem('products', JSON.stringify(list));
+                }
+            }
+            return list;
+        }
+
+        function renderProductsManagement() {
+            const list = getProducts();
+            const tbody = document.getElementById('products-list');
+
+            tbody.innerHTML = list.map((p, index) => `
+            <tr>
+                <td><img class="prod-img-preview" src="${p.img}" alt="${p.name}"></td>
+                <td style="font-weight:600; color:#fff;">${p.name}</td>
+                <td style="color:var(--main-gold); font-weight:500;">${p.price.toLocaleString('vi-VN')} ₫</td>
+                <td>${p.cat}</td>
+                <td style="text-transform:uppercase; font-size:11px;">${p.gender}</td>
+                <td>${p.time || '8 - 10 giờ'}</td>
+                <td>
+                    <button class="btn-action edit" onclick="editProductPrice(${index})">Sửa Giá</button>
+                    <button class="btn-action" onclick="deleteProduct(${index})">Xóa</button>
+                </td>
+            </tr>
+        `).join('');
+        }
+
+        function editProductPrice(index) {
+            let list = getProducts();
+            const current = list[index];
+            const newPrice = prompt(`Nhập giá mới cho sản phẩm ${current.name} (Giá hiện tại: ${current.price.toLocaleString()} ₫):`);
+
+            if (newPrice !== null && !isNaN(newPrice) && newPrice.trim() !== '') {
+                list[index].price = parseInt(newPrice);
+                localStorage.setItem('products', JSON.stringify(list));
+                renderProductsManagement();
+                alert('Cập nhật giá bán sản phẩm thành công!');
+            }
+        }
+
+        function deleteProduct(index) {
+            if (confirm('Quý khách có chắc muốn xóa vĩnh viễn sản phẩm này khỏi hệ thống bán hàng không?')) {
+                let list = getProducts();
+                list.splice(index, 1);
+                localStorage.setItem('products', JSON.stringify(list));
+                renderProductsManagement();
+                alert('Đã xóa sản phẩm thành công!');
+            }
+        }
+
+        function addNewProduct() {
+            const name = document.getElementById('new-prod-name').value.trim();
+            const price = parseInt(document.getElementById('new-prod-price').value);
+            const cat = document.getElementById('new-prod-cat').value.trim();
+            const scent = document.getElementById('new-prod-scent').value;
+            const gender = document.getElementById('new-prod-gender').value;
+            const img = document.getElementById('new-prod-img').value.trim();
+            const desc = document.getElementById('new-prod-desc').value.trim();
+
+            if (!name || isNaN(price) || !cat || !img) {
+                alert('Vui lòng điền đầy đủ các thông tin cốt lõi (Tên, Giá, Phân loại, Ảnh)!');
+                return;
+            }
+
+            let list = getProducts();
+
+            // Sinh ID tự động lớn nhất
+            const maxId = list.reduce((max, item) => item.id > max ? item.id : max, 0);
+
+            const newProd = {
+                id: maxId + 1,
+                name: name,
+                price: price,
+                cat: cat,
+                scent: scent,
+                gender: gender,
+                img: img,
+                time: "8 - 10 giờ",
+                desc: desc || `<b>${name}</b> là một mùi hương quý phái mới ra mắt từ nhà DHV Perfume.`
+            };
+
+            list.push(newProd);
+            localStorage.setItem('products', JSON.stringify(list));
+
+            // Reset form
+            document.getElementById('new-prod-name').value = '';
+            document.getElementById('new-prod-price').value = '';
+            document.getElementById('new-prod-cat').value = '';
+            document.getElementById('new-prod-desc').value = '';
+
+            renderProductsManagement();
+            updateStats();
+            alert(`Chúc mừng! Sản phẩm "${name}" đã chính thức được kích hoạt và xuất hiện trên gian hàng!`);
+        }
+    </script>
+
+    <script src="../javascript/cart.js"></script>
+    <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+</body>
+
+</html>

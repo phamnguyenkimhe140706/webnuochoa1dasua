@@ -1,0 +1,384 @@
+
+        
+    .main-content-page {
+    padding-top: 130px; /* Độ cao bằng đúng độ cao của 2 tầng header cộng lại */
+}
+        :root {
+    --main-gold: #D4AF37;
+    --dark-bg: #0a0a0a;
+}
+
+.hero-product-section {
+    background: var(--dark-bg);
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.hero-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- KHU VỰC VIDEO ART --- */
+.video-art-frame {
+    position: relative; 
+    width: 340px;
+    height: 550px;
+    z-index: 10;
+    /* Quan trọng: Để nhãn lòi ra ngoài được */
+    overflow: visible !important; 
+}
+
+.video-shape {
+    width: 100%;
+    height: 100%;
+    overflow: hidden; /* Cắt video theo hình vòm */
+    border-top-left-radius: 200px;
+    border-top-right-radius: 200px;
+    border-bottom-right-radius: 20px;
+    border-bottom-left-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border: 1px solid rgba(212, 175, 55, 0.4);
+    position: relative;
+    z-index: 2;
+}
+
+.video-shape video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s ease;
+}
+
+/* Nhãn chạy dọc bám sát mép phải */
+.floating-badge {
+    position: absolute;
+    top: 150px; /* Xích xuống dưới đoạn phẳng của khung */
+    right: -30px; /* Cho lòi ra ngoài mép một tí cho nghệ */
+    background: var(--main-gold);
+    color: #000;
+    padding: 10px 25px;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    transform: rotate(90deg);
+    transform-origin: center;
+    z-index: 999 !important; /* Luôn trên cùng */
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+
+.video-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+    filter: blur(40px);
+    z-index: 0;
+}
+
+/* --- CHI TIẾT TRANG TRÍ --- */
+.corner-accent {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border: 1px solid var(--main-gold);
+    z-index: 1;
+}
+
+.top-right { top: -15px; right: -15px; border-bottom: none; border-left: none; }
+.bottom-left { bottom: -15px; left: -15px; border-top: none; border-right: none; }
+
+.video-art-frame:hover .video-shape video { transform: scale(1.1); }
+
+/* --- NỘI DUNG CHỮ --- */
+.hero-content { flex: 1.2; }
+.sub-title { color: var(--main-gold); letter-spacing: 5px; font-size: 14px; margin-bottom: 20px; display: block; }
+.main-title { font-family: 'Playfair Display', serif; font-size: 64px; color: #fff; line-height: 1.1; margin-bottom: 25px; }
+.gold-text { color: var(--main-gold); font-style: italic; }
+.hero-desc { color: #888; line-height: 1.8; max-width: 500px; margin-bottom: 40px; }
+.btn-discover { 
+    display: inline-block; 
+    padding: 15px 40px; 
+    border: 1px solid var(--main-gold); 
+    color: var(--main-gold); 
+    text-decoration: none; 
+    letter-spacing: 2px; 
+    transition: 0.4s; 
+}
+.btn-discover:hover { background: var(--main-gold); color: #000; }
+
+/* Responsive */
+@media (max-width: 992px) {
+    .hero-wrapper { flex-direction: column-reverse; text-align: center; }
+    .main-title { font-size: 45px; }
+    .hero-desc { margin: 0 auto 40px; }
+    .video-art-frame { width: 280px; height: 450px; }
+    .floating-badge { right: -40px; top: 120px; }
+}
+        /* 2. Layout Shop */
+        .shop-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 5%;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            gap: 60px;
+        }
+
+       
+
+        /* 4. Lưới Sản Phẩm */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px 25px;
+        }
+
+        /* Thẻ sản phẩm */
+        .p-card { 
+            position: relative; 
+            transition: var(--transition-lux);
+            background: #000;
+        }
+        .p-img-container {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            background: #111;
+            border: 1px solid #1a1a1a;
+        }
+        .p-img-container img { 
+            width: 100%; height: 100%; 
+            object-fit: cover; 
+            transition: var(--transition-lux); 
+            opacity: 0.85;
+        }
+        
+        /* Lớp phủ khi Hover */
+        .p-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            opacity: 0;
+            transition: var(--transition-lux);
+        }
+        .p-card:hover .p-overlay { opacity: 1; }
+        .p-card:hover .p-img-container img { transform: scale(1.08); opacity: 0.5; }
+
+        /* Nút Luxury */
+        .btn-lux {
+            width: 180px;
+            padding: 14px 0;
+            font-size: 10px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            border: 1px solid var(--gold);
+            cursor: pointer;
+            transition: 0.4s;
+            transform: translateY(20px);
+            background: transparent;
+            font-weight: 400;
+        }
+        .p-card:hover .btn-lux { transform: translateY(0); }
+        
+        .btn-view { color: var(--gold); }
+        .btn-add { background: var(--gold); color: #000; }
+        
+        .btn-lux:hover { 
+            background: #fff; 
+            color: #000; 
+            border-color: #fff;
+            letter-spacing: 4px;
+        }
+        /* Sidebar bám dính khi cuộn trang */
+.sidebar-sticky {
+    position: sticky;
+    top: 150px;
+    height: fit-content;
+}
+
+/* Từng cụm lọc (Mùi hương, Giá, Giới tính) */
+.filter-group {
+    margin-bottom: 50px;
+}
+
+/* Tiêu đề cụm lọc */
+.filter-title {
+    font-family: 'Cormorant Garamond', serif; /* Font chữ thơ mộng */
+    font-size: 20px;
+    color: var(--main-gold);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    display: block;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    padding-bottom: 10px;
+}
+
+/* Danh sách các lựa chọn */
+.filter-options {
+    list-style: none;
+    padding: 0;
+}
+
+.option-item {
+    margin-bottom: 18px;
+}
+
+/* Custom Checkbox thay thế cho cái checkbox trắng bệch mặc định */
+.custom-label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+/* Tìm đến thẻ input bên trong cái nhãn custom của m */
+.custom-label input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+/* 1. Ẩn triệt để cái ô checkbox mặc định (ô trắng dư thừa) */
+.custom-checkbox input {
+    position: absolute !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    cursor: pointer;
+}
+
+/* 2. Thiết lập label để bọc cái checkmark và chữ */
+.custom-checkbox {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 14px;
+    transition: 0.3s;
+    position: relative;
+    margin-bottom: 15px;
+}
+
+/* 3. Ô vuông vàng sang chảnh của m */
+.checkmark {
+    width: 16px;
+    height: 16px;
+    border: 1px solid var(--main-gold);
+    display: inline-block;
+    margin-right: 12px;
+    flex-shrink: 0;
+    position: relative;
+    background: transparent;
+}
+
+/* 4. Hiệu ứng khi tích chọn: Ô vuông vàng lên màu */
+.custom-checkbox input:checked ~ .checkmark {
+    background-color: var(--main-gold);
+}
+
+
+
+/* Thanh kéo giá Luxury */
+.price-slider {
+    -webkit-appearance: none; /* Tắt giao diện mặc định */
+    width: 100%;
+    height: 2px;
+    background: #333;
+    outline: none;
+    margin: 25px 0;
+}
+
+/* Cái cục tròn để kéo */
+.price-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    background: var(--main-gold);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+}
+
+.price-val {
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 1px;
+}
+
+        /* Thông tin sản phẩm */
+        .p-info { padding: 25px 10px; text-align: center; }
+        .p-category { 
+            font-size: 10px; 
+            letter-spacing: 4px; 
+            color: var(--gold); 
+            text-transform: uppercase; 
+            margin-bottom: 12px; 
+            display: block; 
+            font-weight: 300;
+        }
+        .p-name { 
+            font-family: var(--font-serif); 
+            font-size: 20px; 
+            margin-bottom: 10px; 
+            font-weight: 400; 
+            color: #fff;
+            letter-spacing: 1px;
+        }
+        .p-price-label { 
+            font-size: 14px; 
+            color: #888; 
+            font-weight: 300; 
+            letter-spacing: 1px;
+        }
+
+        /* 5. Mobile & Tablet Responsive */
+        @media (max-width: 1100px) {
+            .shop-container { grid-template-columns: 1fr; padding-top: 40px; }
+            .sidebar-sticky { 
+                display: flex; 
+                flex-wrap: wrap; 
+                gap: 20px; 
+                position: static; 
+                background: #050505;
+                padding: 25px;
+                border: 1px solid #1a1a1a;
+                margin-bottom: 30px;
+            }
+            .filter-group { margin-bottom: 0; flex: 1; min-width: 240px; }
+            .product-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 650px) {
+            .product-grid { grid-template-columns: 1fr; }
+            .hero-overlay-text h1 { font-size: 38px; }
+            .filter-group { min-width: 100%; border-bottom: 1px solid #111; padding-bottom: 20px; }
+            .filter-title { font-size: 18px; margin-bottom: 15px; }
+        }
