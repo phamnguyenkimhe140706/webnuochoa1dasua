@@ -394,9 +394,10 @@
             .p-bottom {
                 grid-template-columns: 1fr !important;
                 /* Ép cột mô tả và quyền lợi xếp chồng lên nhau */
-                gap: 40px;
+                gap: 35px;
                 margin-top: 30px;
                 padding-top: 30px;
+                padding-bottom: 80px; /* Thêm khoảng trống dưới để tránh bị đè bởi nút chat nổi hoặc footer */
             }
 
             .tab-nav {
@@ -413,6 +414,18 @@
 
             .customer-benefits {
                 margin-top: 10px !important;
+                padding: 20px !important; /* Giảm bớt padding trên mobile để chữ có thêm chiều rộng hiển thị */
+            }
+
+            .benefit-item {
+                gap: 12px !important;
+                margin-bottom: 16px !important;
+                font-size: 12px !important; /* Tinh chỉnh cỡ chữ thanh mảnh hơn trên mobile */
+            }
+
+            .benefit-item i {
+                font-size: 16px !important;
+                width: 24px !important;
             }
         }
     </style>
