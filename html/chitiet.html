@@ -266,6 +266,10 @@
             border-top: 1px solid var(--border);
         }
 
+        .desc-box {
+            min-width: 0;
+        }
+
         .tab-nav {
             display: flex;
             gap: 40px;
@@ -400,11 +404,19 @@
                 padding-bottom: 80px; /* Thêm khoảng trống dưới để tránh bị đè bởi nút chat nổi hoặc footer */
             }
 
+            .desc-box {
+                width: 100%;
+                min-width: 0;
+                overflow: hidden;
+            }
+
             .tab-nav {
+                width: 100%;
                 gap: 20px;
                 overflow-x: auto;
                 white-space: nowrap;
                 padding-bottom: 8px;
+                -webkit-overflow-scrolling: touch;
             }
 
             .tab-item {
