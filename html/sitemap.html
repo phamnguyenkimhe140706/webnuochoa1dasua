@@ -1,287 +1,351 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>DHV Perfume| Site Map</title>
-     <link rel="stylesheet" href="../css/csschung.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap" rel="stylesheet">
-<style>
-    :root {
-        --gold: #D4AF37;
-        --line: rgba(212, 175, 55, 0.25);
-    }
-
-    body {
-        background-color: #000;
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden; /* Ngăn chặn cuộn ngang tuyệt đối trên Laptop */
-    }
-
-    /* CONTAINER BAO NGOÀI */
-    .sitemap-container {
-        padding-top: 180px; /* Đẩy xuống tránh Header che khuất */
-        padding-bottom: 120px;
-        display: flex;
-        justify-content: center;
-        align-items: flex-start;
-        width: 100%;
-        min-height: 80vh;
-        box-sizing: border-box;
-    }
-
-    /* KHUNG SƠ ĐỒ */
-    .tree {
-        display: block; 
-        width: 100%;
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 0 20px;
-        box-sizing: border-box;
-    }
-
-    /* Reset mặc định của danh sách */
-    .tree ul {
-        list-style-type: none;
-        padding: 0;
-        margin: 0;
-    }
-
-    /* --- GIAO DIỆN LAPTOP (DÀN NGANG CẤP 1-2, XẾP DỌC CẤP 3) --- */
-    @media screen and (min-width: 801px) {
-        /* TOP LEVEL UL */
-        .tree > ul {
-            display: flex;
-            justify-content: center;
-            width: 100%;
+    <title>DHV Perfume | Site Map</title>
+    <link rel="stylesheet" href="../css/csschung.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@100;200;300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --line: rgba(212, 175, 55, 0.25);
         }
 
-        .tree > ul > li {
-            width: 100%;
+        body {
+            background-color: #000;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            /* Ngăn chặn cuộn ngang tuyệt đối trên Laptop */
+        }
+
+        /* CONTAINER BAO NGOÀI */
+        .sitemap-container {
+            padding-top: 180px;
+            /* Đẩy xuống tránh Header che khuất */
+            padding-bottom: 120px;
             display: flex;
             flex-direction: column;
             align-items: center;
-        }
-
-        /* LEVEL 2 UL (Trang Chủ, Giới Thiệu... xếp ngang) */
-        .tree > ul > li > ul {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
             width: 100%;
-            position: relative;
-            padding-top: 30px;
-            margin-top: 15px;
+            min-height: 80vh;
+            box-sizing: border-box;
         }
 
-        /* Nối thẳng đứng từ Root Node đi xuống đường ngang */
-        .tree > ul > li > ul::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 50%;
-            transform: translateX(-50%);
-            border-left: 1.5px solid var(--line);
-            height: 30px;
-            width: 0;
-        }
-
-        /* Đường kẻ ngang nối tất cả các cột Level 2 */
-        .tree > ul > li > ul::after {
-            content: '';
-            position: absolute;
-            top: 30px;
-            left: 7.14%; /* Tâm cột thứ 1 */
-            right: 7.14%; /* Tâm cột thứ 7 */
-            border-top: 1.5px solid var(--line);
-            height: 0;
-        }
-
-        /* LEVEL 2 LI */
-        .tree > ul > li > ul > li {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            position: relative;
-            padding-top: 25px; /* Khoảng trống cho đường kẻ từ đường ngang đi xuống */
-        }
-
-        /* Đường kẻ dọc từ đường ngang đi xuống từng box Level 2 */
-        .tree > ul > li > ul > li::before {
-            content: '';
-            position: absolute;
-            top: 5px;
-            left: 50%;
-            transform: translateX(-50%);
-            border-left: 1.5px solid var(--line);
-            height: 20px;
-            width: 0;
-        }
-
-        /* LEVEL 3 UL (Xếp dọc hoàn hảo) */
-        .tree ul ul ul {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 20px;
-            position: relative;
+        /* KHUNG SƠ ĐỒ */
+        .tree {
+            display: block;
             width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            box-sizing: border-box;
         }
 
-        /* Đường kẻ dọc đi xuyên qua các node Level 3 */
-        .tree ul ul ul::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            bottom: 22px; /* Dừng ở node cuối */
-            left: 50%;
-            transform: translateX(-50%);
-            border-left: 1.5px solid var(--line);
-            width: 0;
+        /* Reset mặc định của danh sách */
+        .tree ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
         }
 
-        /* LEVEL 3 LI */
-        .tree ul ul ul li {
+        /* --- GIAO DIỆN LAPTOP (DÀN NGANG CẤP 1-2, XẾP DỌC CẤP 3) --- */
+        @media screen and (min-width: 801px) {
+
+            /* TOP LEVEL UL */
+            .tree>ul {
+                display: flex;
+                justify-content: center;
+                width: 100%;
+            }
+
+            .tree>ul>li {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            /* LEVEL 2 UL (Trang Chủ, Giới Thiệu... xếp ngang) */
+            .tree>ul>li>ul {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                width: 100%;
+                position: relative;
+                padding-top: 30px;
+                margin-top: 15px;
+            }
+
+            /* Nối thẳng đứng từ Root Node đi xuống đường ngang */
+            .tree>ul>li>ul::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 1.5px solid var(--line);
+                height: 30px;
+                width: 0;
+            }
+
+            /* Đường kẻ ngang nối tất cả các cột Level 2 */
+            .tree>ul>li>ul::after {
+                content: '';
+                position: absolute;
+                top: 30px;
+                left: 7.14%;
+                /* Tâm cột thứ 1 (1/14) */
+                right: 7.14%;
+                /* Tâm cột thứ 7 (1/14) */
+                border-top: 1.5px solid var(--line);
+                height: 0;
+            }
+
+            /* LEVEL 2 LI */
+            .tree>ul>li>ul>li {
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                position: relative;
+                padding-top: 25px;
+                /* Khoảng trống cho đường kẻ từ đường ngang đi xuống */
+            }
+
+            /* Đường kẻ dọc từ đường ngang đi xuống từng box Level 2 */
+            .tree>ul>li>ul>li::before {
+                content: '';
+                position: absolute;
+                top: 5px;
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 1.5px solid var(--line);
+                height: 20px;
+                width: 0;
+            }
+
+            /* LEVEL 3 UL (Xếp dọc hoàn hảo) */
+            .tree ul ul ul {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding-top: 20px;
+                position: relative;
+                width: 100%;
+            }
+
+            /* Đường kẻ dọc đi xuyên qua các node Level 3 */
+            .tree ul ul ul::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 22px;
+                /* Dừng ở node cuối */
+                left: 50%;
+                transform: translateX(-50%);
+                border-left: 1.5px solid var(--line);
+                width: 0;
+            }
+
+            /* LEVEL 3 LI */
+            .tree ul ul ul li {
+                position: relative;
+                padding: 8px 0;
+                width: 100%;
+                display: flex;
+                justify-content: center;
+            }
+        }
+
+        /* --- STYLE CÁC BOX CHỮ LUXURY GLASSMORPHISM --- */
+        .tree li a {
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 10px 18px;
+            text-decoration: none;
+            color: #e5c158;
+            font-size: 11px;
+            display: inline-block;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            text-transform: uppercase;
+            min-width: 120px;
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 1.5px;
+            border-radius: 4px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
             position: relative;
-            padding: 8px 0;
-            width: 100%;
-            display: flex;
-            justify-content: center;
+            z-index: 5;
         }
-    }
 
-    /* --- STYLE CÁC BOX CHỮ LUXURY GLASSMORPHISM --- */
-    .tree li a {
-        border: 1px solid rgba(212, 175, 55, 0.3);
-        padding: 10px 18px;
-        text-decoration: none;
-        color: #e5c158;
-        font-size: 11px;
-        display: inline-block;
-        background: rgba(10, 10, 10, 0.85);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        text-transform: uppercase;
-        min-width: 120px;
-        text-align: center;
-        font-family: 'Montserrat', sans-serif;
-        letter-spacing: 1.5px;
-        border-radius: 4px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.05);
-        transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-        position: relative;
-        z-index: 5;
-    }
-
-    .tree li a:hover {
-        background: rgba(212, 175, 55, 0.18);
-        color: #ffffff;
-        border-color: #d4af37;
-        box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
-        transform: translateY(-3px);
-    }
-
-    /* Root Node cao cấp */
-    .root-node {
-        background: linear-gradient(135deg, #aa831b 0%, #d4af37 100%) !important;
-        color: #000000 !important;
-        font-weight: 700 !important;
-        font-size: 13px !important;
-        border: none !important;
-        letter-spacing: 2.5px !important;
-        box-shadow: 0 0 25px rgba(212, 175, 55, 0.35) !important;
-        padding: 12px 25px !important;
-    }
-
-    .root-node:hover {
-        color: #000000 !important;
-        box-shadow: 0 0 35px rgba(212, 175, 55, 0.6) !important;
-        transform: translateY(-3px) scale(1.02) !important;
-    }
-
-    /* --- GIAO DIỆN MOBILE (XOAY DỌC) --- */
-    @media screen and (max-width: 800px) {
-        .sitemap-container { 
-            padding-top: 120px; 
-            padding-left: 20px;
-            padding-right: 20px;
-            justify-content: flex-start;
+        .tree li a:hover {
+            background: rgba(212, 175, 55, 0.18);
+            color: #ffffff;
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            transform: translateY(-3px);
         }
-        .tree { padding: 0; }
-        .tree ul { position: relative; padding-left: 20px; }
-        .tree li { padding: 12px 0 0 20px; border-left: 1.5px solid var(--line); text-align: left; position: relative; }
-        .tree li::before { 
-            content: ''; 
-            position: absolute; 
-            left: 0; 
-            top: 28px; 
-            width: 15px; 
-            border-top: 1.5px solid var(--line); 
+
+        /* Root Node cao cấp */
+        .root-node {
+            background: linear-gradient(135deg, #aa831b 0%, #d4af37 100%) !important;
+            color: #000000 !important;
+            font-weight: 700 !important;
+            font-size: 13px !important;
+            border: none !important;
+            letter-spacing: 2.5px !important;
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35) !important;
+            padding: 12px 25px !important;
         }
-        .tree li a { text-align: left; min-width: auto; width: 85%; max-width: 260px; }
-        .root-node { width: auto !important; display: inline-block !important; }
-    }
-</style>
+
+        .root-node:hover {
+            color: #000000 !important;
+            box-shadow: 0 0 35px rgba(212, 175, 55, 0.6) !important;
+            transform: translateY(-3px) scale(1.02) !important;
+        }
+
+        /* --- GIAO DIỆN MOBILE (XOAY DỌC) --- */
+        @media screen and (max-width: 800px) {
+            .sitemap-container {
+                padding-top: 120px;
+                padding-left: 20px;
+                padding-right: 20px;
+                justify-content: flex-start;
+            }
+
+            .tree {
+                padding: 0;
+            }
+
+            .tree ul {
+                position: relative;
+                padding-left: 20px;
+            }
+
+            .tree li {
+                padding: 12px 0 0 20px;
+                border-left: 1.5px solid var(--line);
+                text-align: left;
+                position: relative;
+            }
+
+            .tree li::before {
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 28px;
+                width: 15px;
+                border-top: 1.5px solid var(--line);
+            }
+
+            .tree li a {
+                text-align: left;
+                min-width: auto;
+                width: 85%;
+                max-width: 260px;
+            }
+
+            .root-node {
+                width: auto !important;
+                display: inline-block !important;
+            }
+        }
+    </style>
 </head>
+
 <body>
     <div id="header-placeholder"></div>
     <div class="sitemap-container">
+
+        <!-- TIÊU ĐỀ LUXURY -->
+        <div
+            style="text-align: center; margin-bottom: 60px; font-family: 'Playfair Display', serif; animation: searchFadeIn 0.8s ease;">
+            <span
+                style="font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 5px; color: #d4af37; text-transform: uppercase;">DHV
+                ATELIER</span>
+            <h2
+                style="font-size: 32px; color: #fff; font-weight: 400; margin: 15px 0 10px; letter-spacing: 3px; text-transform: uppercase;">
+                Sơ Đồ Trang Web</h2>
+            <div style="width: 50px; height: 1px; background: #d4af37; margin: 20px auto 0;"></div>
+        </div>
+
         <div class="tree">
             <ul>
                 <li>
                     <a href="#" class="root-node">DHV PERFUME</a>
                     <ul>
-                    <li>
-                        <a href="trangchu.html">Trang Chủ</a>
-                        <ul>
-                            <li><a href="huongdan.html">Hướng dẫn</a></li>
-                            <li><a href="hanhtrinh.html">Hành trình</a></li>
-                        </ul>
-                    </li>
+                        <!-- Cột 1: Trang Chủ -->
+                        <li>
+                            <a href="trangchu.html">Trang Chủ</a>
+                            <ul>
+                                <li><a href="huongdan.html">Hướng dẫn</a></li>
+                                <li><a href="hanhtrinh.html">Hành trình</a></li>
+                            </ul>
+                        </li>
 
-                    <li><a href="gioithieu.html">Giới Thiệu</a></li>
+                        <!-- Cột 2: Giới Thiệu -->
+                        <li><a href="gioithieu.html">Giới Thiệu</a></li>
 
-                    <li><a href="sanpham.html">Sản Phẩm</a></li>
+                        <!-- Cột 3: Sản Phẩm -->
+                        <li>
+                            <a href="sanpham.html">Sản Phẩm</a>
+                            <ul>
+                                <li><a href="chitiet.html">Chi tiết sản phẩm</a></li>
+                            </ul>
+                        </li>
 
-                    <li><a href="bosuutap.html">Bộ Sưu Tập</a></li>
+                        <!-- Cột 4: Bộ Sưu Tập -->
+                        <li><a href="bosuutap.html">Bộ Sưu Tập</a></li>
 
-                    
-                    <li>
-                        <a href="lienhe.html">Liên Hệ</a>
-                        <ul>
-                            <li><a href="dangky.html">Đăng ký</a></li>
-                            <li><a href="dangnhap.html">Đăng nhập</a></li>
-                        </ul>
-                    </li>
+                        <!-- Cột 5: Tài Khoản & Liên Hệ -->
+                        <li>
+                            <a href="dangnhap.html">Tài Khoản</a>
+                            <ul>
+                                <li><a href="lienhe.html">Liên Hệ</a></li>
+                                <li><a href="dangnhap.html">Đăng Nhập</a></li>
+                                <li><a href="dangky.html">Đăng Ký</a></li>
+                                <li><a href="lichsu.html">Lịch Sử Mua Hàng</a></li>
+                            </ul>
+                        </li>
 
+                        <!-- Cột 6: Blog -->
+                        <li>
+                            <a href="blog.html">Blog</a>
+                            <ul>
+                                <li><a href="blog1.html">Blog 1</a></li>
+                                <li><a href="blog2.html"> Blog 2</a></li>
+                                <li><a href="blog3.html">Blog 2</a></li>
+                            </ul>
+                        </li>
 
-                    <li>
-                        <a href="blog.html">Blog</a>
-                        <ul>
-                            <li><a href="#">Blog 1</a></li>
-                            <li><a href="#">Blog 2</a></li>
-                            <li><a href="#">Blog 3</a></li>
-                        </ul>
-                    </li>
-
-                    <li>
-                        <a href="#">Hỗ Trợ</a>
-                        <ul>
-                            <li><a href="cart.html">Giỏ hàng</a></li>
-                            <li><a href="thanhtoan.html">Thanh toán</a></li>
-                            <li><a href="chinhsach.html">Đổi trả</a></li>
-                            <li><a href="baomat.html">Bảo mật</a></li>
-                        </ul>
-                    </li>
-                </ul>
-            </li>
-        </ul>
+                        <!-- Cột 7: Hỗ Trợ & Quản Trị -->
+                        <li>
+                            <a href="#">Hỗ Trợ</a>
+                            <ul>
+                                <li><a href="cart.html">Giỏ Hàng</a></li>
+                                <li><a href="thanhtoan.html">Thanh Toán</a></li>
+                                <li><a href="chinhsach.html">Chính sách đổi trả</a></li>
+                                <li><a href="baomat.html">Bảo mật thông tin</a></li>
+                                <li><a href="admin.html"
+                                        style="color: #ff4d4d; border-color: rgba(255, 77, 77, 0.4);">Trang Quản Trị</a>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
     </div>
-</div>
-<script src="../javascript/cart.js"></script>
-<script src="../javascript/header.js"></script>
-<script src="../javascript/footer.js"></script>
-    </body>
+    <script src="../javascript/cart.js"></script>
+    <script src="../javascript/header.js"></script>
+    <script src="../javascript/footer.js"></script>
+</body>
+
 </html>
